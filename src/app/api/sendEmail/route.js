@@ -37,9 +37,9 @@ export async function POST(request) {
     const email = limpiar(datos?.email);
     const about = limpiar(datos?.about);
 
-    if (!nombre || !telefono || !email) {
+    if (!nombre || !telefono || !email || !about) {
         return Response.json(
-            { error: 'Nombre, teléfono y email son obligatorios.' },
+            { error: 'Todos los campos son obligatorios.' },
             { status: 400 }
         );
     }
@@ -68,7 +68,7 @@ export async function POST(request) {
                 `Nombre: ${nombre}`,
                 `Teléfono: ${telefono}`,
                 `Email: ${email}`,
-                `Mensaje: ${about || '(sin mensaje)'}`,
+                `Mensaje: ${about}`,
                 '',
                 `Recibido: ${new Date().toLocaleString('es-CL', { timeZone: 'America/Santiago' })}`,
             ].join('\n'),

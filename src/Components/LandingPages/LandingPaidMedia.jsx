@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import axios from 'axios';
 
@@ -22,12 +23,13 @@ const validate = (values) => {
     const errors = {};
     if (!values.nombre) {
         errors.nombre = "El nombre es requerido";
-    } else if (!/^[A-Za-z\s]+$/.test(values.nombre)) {
+    } else if (!/^[\p{L}\s.'-]+$/u.test(values.nombre)) {
+        // \p{L} acepta letras con tilde y ñ (antes se rechazaban nombres como "José")
         errors.nombre = "El nombre debe contener solo letras";
     }
     if (!values.telefono) {
         errors.telefono = "El teléfono es requerido";
-    } else if (!/^[\d\s+]+$/.test(values.telefono)) {
+    } else if (!/^[\d\s()+.-]+$/.test(values.telefono)) {
         errors.telefono = "El teléfono debe contener solo números";
     }
     if (!values.email) {
@@ -35,7 +37,10 @@ const validate = (values) => {
     } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) {
         errors.email = "El email no es válido";
     }
-    // El mensaje es opcional: cada campo extra reduce la tasa de envío.
+    // Todos los campos son obligatorios
+    if (!values.about) {
+        errors.about = "El mensaje es requerido";
+    }
     return errors;
 };
 
@@ -156,10 +161,15 @@ const FAQS = [
 ];
 
 const LandingPaidMedia = () => {
+    const router = useRouter();
     const [currentText, setCurrentText] = useState("Google Ads");
     const texts = ["Google Ads", "Meta Ads", "TikTok Ads", "LinkedIn Ads"];
     const [mensajeEnvio, setMensajeEnvio] = useState('');
-    const [envioExitoso, setEnvioExitoso] = useState(false);
+
+    // Precarga la página de agradecimiento para que la redirección sea instantánea
+    useEffect(() => {
+        router.prefetch('/paidmedia/gracias');
+    }, [router]);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
@@ -244,7 +254,104 @@ const LandingPaidMedia = () => {
                         </p>
                     </div>
                 </div>
-            </section>
+        </section>
+
+        {/* 9. OFERTA + FORMULARIO: el paso de conversión */}
+        <section id="diagnostico" className="container mx-auto mt-[80px] sm:mt-[160px] px-4 scroll-mt-24 border-b-4 border-azulbrillante pb-40">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                <div>
+                    <h2 className="text-naranjo font-medium font-Oswald uppercase text-[53px] sm:text-[65px] text-left leading-tight">Diagnóstico gratuito de tu cuenta de anuncios</h2>
+                    <p className="font-Inter font-medium text-letrablanca text-[20px] mt-4">30 minutos, sin costo y sin compromiso. Sales con un plan claro, trabajes conmigo o no.</p>
+                    <p className="font-Oswald text-letrablanca text-[25px] mt-6">Qué recibes:</p>
+                    <ul className="font-Inter font-medium text-letrablanca text-[15px] mt-3 space-y-2">
+                        <li><span className="text-azulbrillante">✓</span> Auditoría de la estructura actual de tus campañas.</li>
+                        <li><span className="text-azulbrillante">✓</span> Revisión de tu medición y de las conversiones que estás perdiendo.</li>
+                        <li><span className="text-azulbrillante">✓</span> Las 3 oportunidades más urgentes, ordenadas por impacto.</li>
+                        <li><span className="text-azulbrillante">✓</span> Estimación de presupuesto y ROAS objetivo para tu rubro.</li>
+                    </ul>
+                    <p className="font-Inter font-medium text-letrablanca text-[15px] mt-6 border-l-2 border-naranjo pl-4">
+                        Atiendo un número limitado de cuentas al mes para mantener la calidad de la gestión. Si el cupo está lleno, quedas en lista de espera.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 className="text-naranjo font-light font-Oswald text-[40px] sm:text-[55px] text-left leading-tight">Cuéntame de tu negocio</h3>
+                    <h4 className="text-white font-light font-Oswald text-[23px] sm:text-[35px] text-left mt-[10px]">Te contacto en menos de 24 horas hábiles:</h4>
+                    <Formik
+                        initialValues={{
+                            nombre: "",
+                            telefono: "",
+                            email: "",
+                            about: "",
+                        }}
+                        validate={validate}
+                        onSubmit={async (values, { setSubmitting, resetForm }) => {
+                            setMensajeEnvio('');
+                            try {
+                                const response = await axios.post('/api/sendEmail', values);
+                                // 200 OK → redirige a la página de agradecimiento
+                                if (response.status === 200) {
+                                    resetForm();
+                                    router.push('/paidmedia/gracias');
+                                    return;
+                                }
+                                setMensajeEnvio('No se pudo enviar el correo. Por favor, inténtelo de nuevo.');
+                            } catch (error) {
+                                // Error → se queda en la landing y muestra el mensaje
+                                console.error('Error al enviar el email:', error);
+                                setMensajeEnvio(error?.response?.data?.error || 'Hubo un error al enviar el correo. Por favor, inténtelo de nuevo o escríbeme directo por WhatsApp.');
+                            } finally {
+                                setSubmitting(false);
+                            }
+                        }}
+                    >
+                        {({ isSubmitting }) => (
+                            <Form>
+                                <div className="flex justify-center">
+                                    <Field name="nombre" type="text" placeholder="Nombre*" className="mt-[20px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
+                                </div>
+                                <div className="text-[#BF3A0A] flex justify-center">
+                                    <ErrorMessage name="nombre"/>
+                                </div>
+                                <div className="flex justify-center">
+                                    <Field name="telefono" placeholder="Teléfono*" type="tel" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
+                                </div>
+                                <div className="text-[#BF3A0A] flex justify-center">
+                                    <ErrorMessage name="telefono"/>
+                                </div>
+                                <div className="flex justify-center">
+                                    <Field name="email" placeholder="Email*" type="email" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
+                                </div>
+                                <div className="text-[#BF3A0A] flex justify-center">
+                                    <ErrorMessage name="email"/>
+                                </div>
+                                <div className="flex justify-center">
+                                    <Field name="about" placeholder="Cuéntame tu objetivo*" as="textarea" rows="4" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
+                                </div>
+                                <div className="text-[#BF3A0A] flex justify-center">
+                                    <ErrorMessage name="about"/>
+                                </div>
+                                <div className="flex justify-center">
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        className="h-[48px] max-w-2xl w-full mt-[21px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px] hover:bg-azulbrillante hover:text-fondoweb transition-colors disabled:opacity-50"
+                                    >
+                                        {isSubmitting ? 'Enviando...' : 'Quiero mi diagnóstico gratis'}
+                                    </button>
+                                </div>
+                                <p className="font-Inter text-letrablanca text-[15px] text-center mt-3">Tus datos no se comparten con terceros. Cero spam.</p>
+                                {mensajeEnvio && (
+                                    <div aria-live="polite" className="text-center mt-4 font-Inter text-red-500">
+                                        {mensajeEnvio}
+                                    </div>
+                                )}
+                            </Form>
+                        )}
+                    </Formik>
+                </div>
+            </div>
+        </section>
 
             {/* 4. MÉTODO: la solución concreta, paso a paso */}
             <section id="metodo" className="container mx-auto mt-[80px] sm:mt-[160px] px-4 scroll-mt-24">
@@ -344,97 +451,6 @@ const LandingPaidMedia = () => {
                             <p className="font-Inter font-medium text-letrablanca text-[15px] mt-3">{faq.respuesta}</p>
                         </details>
                     ))}
-                </div>
-            </section>
-
-            {/* 9. OFERTA + FORMULARIO: el paso de conversión */}
-            <section id="diagnostico" className="container mx-auto mt-[80px] sm:mt-[160px] px-4 scroll-mt-24">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                    <div>
-                        <h2 className="text-naranjo font-medium font-Oswald uppercase text-[53px] sm:text-[65px] text-left leading-tight">Diagnóstico gratuito de tu cuenta de anuncios</h2>
-                        <p className="font-Inter font-medium text-letrablanca text-[20px] mt-4">30 minutos, sin costo y sin compromiso. Sales con un plan claro, trabajes conmigo o no.</p>
-                        <p className="font-Oswald text-letrablanca text-[25px] mt-6">Qué recibes:</p>
-                        <ul className="font-Inter font-medium text-letrablanca text-[15px] mt-3 space-y-2">
-                            <li><span className="text-azulbrillante">✓</span> Auditoría de la estructura actual de tus campañas.</li>
-                            <li><span className="text-azulbrillante">✓</span> Revisión de tu medición y de las conversiones que estás perdiendo.</li>
-                            <li><span className="text-azulbrillante">✓</span> Las 3 oportunidades más urgentes, ordenadas por impacto.</li>
-                            <li><span className="text-azulbrillante">✓</span> Estimación de presupuesto y ROAS objetivo para tu rubro.</li>
-                        </ul>
-                        <p className="font-Inter font-medium text-letrablanca text-[15px] mt-6 border-l-2 border-naranjo pl-4">
-                            Atiendo un número limitado de cuentas al mes para mantener la calidad de la gestión. Si el cupo está lleno, quedas en lista de espera.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 className="text-naranjo font-light font-Oswald text-[40px] sm:text-[55px] text-left leading-tight">Cuéntame de tu negocio</h3>
-                        <h4 className="text-white font-light font-Oswald text-[23px] sm:text-[35px] text-left mt-[10px]">Te contacto en menos de 24 horas hábiles:</h4>
-                        <Formik
-                            initialValues={{
-                                nombre: "",
-                                telefono: "",
-                                email: "",
-                                about: "",
-                            }}
-                            validate={validate}
-                            onSubmit={async (values, { setSubmitting, resetForm }) => {
-                                setMensajeEnvio('');
-                                setEnvioExitoso(false);
-                                try {
-                                    const response = await axios.post('/api/sendEmail', values);
-                                    console.log('Email enviado:', response.data);
-                                    setEnvioExitoso(true);
-                                    setMensajeEnvio('¡Listo! Recibí tu solicitud. Te contacto en menos de 24 horas hábiles con los siguientes pasos.');
-                                    resetForm();
-                                } catch (error) {
-                                    console.error('Error al enviar el email:', error);
-                                    // Muestra el mensaje real que devuelve la API (si existe)
-                                    setMensajeEnvio(error?.response?.data?.error || 'Hubo un error al enviar el correo. Por favor, inténtelo de nuevo o escríbeme directo por WhatsApp.');
-                                }
-                                setSubmitting(false);
-                            }}
-                        >
-                            {({ isSubmitting }) => (
-                                <Form>
-                                    <div className="flex justify-center">
-                                        <Field name="nombre" type="text" placeholder="Nombre*" className="mt-[20px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
-                                    </div>
-                                    <div className="text-[#BF3A0A] flex justify-center">
-                                        <ErrorMessage name="nombre"/>
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <Field name="telefono" placeholder="Teléfono*" type="tel" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
-                                    </div>
-                                    <div className="text-[#BF3A0A] flex justify-center">
-                                        <ErrorMessage name="telefono"/>
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <Field name="email" placeholder="Email*" type="email" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
-                                    </div>
-                                    <div className="text-[#BF3A0A] flex justify-center">
-                                        <ErrorMessage name="email"/>
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <Field name="about" placeholder="Cuéntame tu objetivo (opcional)" as="textarea" rows="4" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <button
-                                            type="submit"
-                                            disabled={isSubmitting}
-                                            className="h-[48px] max-w-2xl w-full mt-[21px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px] hover:bg-azulbrillante hover:text-fondoweb transition-colors disabled:opacity-50"
-                                        >
-                                            {isSubmitting ? 'Enviando...' : 'Quiero mi diagnóstico gratis'}
-                                        </button>
-                                    </div>
-                                    <p className="font-Inter text-letrablanca text-[15px] text-center mt-3">Tus datos no se comparten con terceros. Cero spam.</p>
-                                    {mensajeEnvio && (
-                                        <div aria-live="polite" className={`text-center mt-4 font-Inter ${envioExitoso ? 'text-green-500' : 'text-red-500'}`}>
-                                            {mensajeEnvio}
-                                        </div>
-                                    )}
-                                </Form>
-                            )}
-                        </Formik>
-                    </div>
                 </div>
             </section>
 
