@@ -52,7 +52,8 @@ const Contacto = () => {
                         resetForm();
                     } catch (error) {
                         console.error('Error al enviar el email:', error);
-                        setSubmitMessage('Hubo un error al enviar el correo. Por favor, inténtelo de nuevo.'); // Set error message
+                        // Muestra el mensaje real que devuelve la API (si existe)
+                        setSubmitMessage(error?.response?.data?.error || 'Hubo un error al enviar el correo. Por favor, inténtelo de nuevo.');
                     }
                     setSubmitting(false);
                     console.log(values)

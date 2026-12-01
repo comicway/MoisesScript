@@ -1,7 +1,7 @@
 import LandingPaidMediaClient from "./LandingPaidMediaClient";
 
 export const metadata = {
-  title: "Landing Page de Paid Media | Servicios de Diseño",
+  title: "Servicios de Paid Media | moises-script",
   description: "Diseño de Landing Pages optimizadas para Paid Media. Incrementa tus conversiones con interfaces diseñadas estratégicamente para captación de leads.",
   alternates: {
     canonical: "/paidmedia",
