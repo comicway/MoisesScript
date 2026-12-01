@@ -7,12 +7,13 @@ const validate = (values) => {
     const errors = {};
     if (!values.nombre) {
         errors.nombre = "El nombre es requerido";
-    } else if (!/^[A-Za-z\s]+$/.test(values.nombre)) {
+    } else if (!/^[\p{L}\s.'-]+$/u.test(values.nombre)) {
+        // \p{L} acepta letras con tilde y ñ
         errors.nombre = "El nombre debe contener solo letras";
     }
     if (!values.telefono) {
         errors.telefono = "El teléfono es requerido";
-    } else if (!/^[\d\s+]+$/.test(values.telefono)) {
+    } else if (!/^[\d\s()+.-]+$/.test(values.telefono)) {
         errors.telefono = "El teléfono debe contener solo números";
     }
     if (!values.email) {
@@ -68,7 +69,7 @@ const Contacto = () => {
                             <ErrorMessage name="nombre"/>
                         </div>
                         <div className="flex justify-center">
-                            <Field name="telefono" placeholder="Teléfono*" type="telt" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
+                            <Field name="telefono" placeholder="Teléfono*" type="tel" className="mt-[12px] max-w-2xl w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"/>
                         </div>
                         <div className="text-[#BF3A0A] flex justify-center">
                             <ErrorMessage name="telefono"/>
