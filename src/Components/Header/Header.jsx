@@ -17,18 +17,23 @@ const HeaderScript = () => {
     };
 
     const pathname = usePathname() || '/';
-    const nombreTitulo = pathname === '/' ? 'home y cv' : pathname.split('/').pop();
+    const nombreTitulo = pathname === '/'
+        ? 'home y cv'
+        : pathname.startsWith('/diseno-ux-ui')
+            ? 'diseño ux/ui'
+            : pathname.split('/').pop();
 
-    // En la landing de Paid Media el header se reduce a logo + título:
+    // En las landings de servicio el header se reduce a logo + título:
     // se oculta el menú hamburguesa y se cierra el menú si venía abierto de otra página.
-    const esPaidMedia = pathname === '/paidmedia' || pathname.startsWith('/paidmedia/');
+    const esLanding = pathname === '/paidmedia' || pathname.startsWith('/paidmedia/')
+        || pathname === '/diseno-ux-ui' || pathname.startsWith('/diseno-ux-ui/');
 
     useEffect(() => {
-        if (esPaidMedia) {
+        if (esLanding) {
             setDisplayMenu(false);
             setIsDivHidden(false);
         }
-    }, [esPaidMedia]);
+    }, [esLanding]);
 
     return (
       <>
@@ -46,7 +51,7 @@ const HeaderScript = () => {
                 <button className='h-7 w-55 bg-fondobtnmenu rounded-full border-4 border-colorborder hidden'>
                     <div className='h-18 w-18 bg-naranjo rounded-full'></div>
                 </button>
-                {esPaidMedia ? (
+                {esLanding ? (
                     // Móvil: el título ocupa el lugar del icono de menú (que permanece oculto)
                     <p className='sm:hidden font-Oswald text-letrablanca text-titulopagina uppercase text-right leading-none'>{nombreTitulo}</p>
                 ) : (
@@ -57,7 +62,7 @@ const HeaderScript = () => {
             </div>
         </div>
       </div>
-      {!esPaidMedia && displayMenu && <Menu toggle={toggleMenu} />}
+      {!esLanding && displayMenu && <Menu toggle={toggleMenu} />}
       </>
     )
 };
