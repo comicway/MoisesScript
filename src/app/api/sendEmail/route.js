@@ -23,6 +23,13 @@ const limpiar = (valor = '') =>
 const esEmailValido = (email) =>
     /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(String(email));
 
+// Mismas reglas que el formulario del cliente para que la validación sea coherente.
+const esNombreValido = (nombre) => /^[\p{L}\s.'-]+$/u.test(String(nombre));
+
+const esTelefonoValido = (telefono) =>
+    /^[\d\s()+.-]+$/.test(String(telefono)) &&
+    String(telefono).replace(/\D/g, "").length >= 7;
+
 export async function POST(request) {
     // 1. Leer y validar el cuerpo de la petición
     let datos;
@@ -37,9 +44,31 @@ export async function POST(request) {
     const email = limpiar(datos?.email);
     const about = limpiar(datos?.about);
 
+    // 2. Campos obligatorios (misma regla que el frontend)
     if (!nombre || !telefono || !email || !about) {
+        const faltantes = [
+            !nombre && 'nombre',
+            !telefono && 'teléfono',
+            !email && 'email',
+            !about && 'comentario',
+        ].filter(Boolean);
+
         return Response.json(
-            { error: 'Todos los campos son obligatorios.' },
+            { error: `Completa los campos obligatorios: ${faltantes.join(', ')}.` },
+            { status: 400 }
+        );
+    }
+
+    if (!esNombreValido(nombre)) {
+        return Response.json(
+            { error: 'El nombre solo puede contener letras.' },
+            { status: 400 }
+        );
+    }
+
+    if (!esTelefonoValido(telefono)) {
+        return Response.json(
+            { error: 'El teléfono debe tener al menos 7 dígitos y un formato válido.' },
             { status: 400 }
         );
     }
@@ -48,7 +77,7 @@ export async function POST(request) {
         return Response.json({ error: 'El email no es válido.' }, { status: 400 });
     }
 
-    // 2. Validar configuración del servidor
+    // 3. Validar configuración del servidor
     if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
         console.error('sendEmail: faltan las variables GMAIL_USER / GMAIL_APP_PASSWORD');
         return Response.json(
@@ -57,7 +86,7 @@ export async function POST(request) {
         );
     }
 
-    // 3. Enviar el correo
+    // 4. Enviar el correo
     try {
         await transporter.sendMail({
             from: process.env.GMAIL_USER,   // el remitente debe ser la cuenta autenticada

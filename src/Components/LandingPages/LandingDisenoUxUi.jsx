@@ -19,26 +19,41 @@ import axios from "axios";
  * 10. Cierre .............. Último CTA
  */
 
+// Normaliza los valores antes de validar y enviar: evita que un campo con solo
+// espacios pase la validación del navegador y falle después en el servidor.
+const limpiar = (valor) => String(valor ?? "").trim();
+
 const validate = (values) => {
     const errors = {};
-    if (!values.nombre) {
-        errors.nombre = "El nombre es requerido";
-    } else if (!/^[\p{L}\s.'-]+$/u.test(values.nombre)) {
-        errors.nombre = "El nombre debe contener solo letras";
+    const nombre = limpiar(values.nombre);
+    const telefono = limpiar(values.telefono);
+    const email = limpiar(values.email);
+    const about = limpiar(values.about);
+
+    if (!nombre) {
+        errors.nombre = "El nombre es obligatorio";
+    } else if (!/^[\p{L}\s.'-]+$/u.test(nombre)) {
+        errors.nombre = "El nombre solo puede contener letras";
     }
-    if (!values.telefono) {
-        errors.telefono = "El teléfono es requerido";
-    } else if (!/^[\d\s()+.-]+$/.test(values.telefono)) {
-        errors.telefono = "El teléfono debe contener solo números";
+
+    if (!telefono) {
+        errors.telefono = "El teléfono es obligatorio";
+    } else if (!/^[\d\s()+.-]+$/.test(telefono)) {
+        errors.telefono = "El teléfono solo puede contener números y los signos + ( ) . -";
+    } else if (telefono.replace(/\D/g, "").length < 7) {
+        errors.telefono = "Ingresa un teléfono válido (mínimo 7 dígitos)";
     }
-    if (!values.email) {
-        errors.email = "El email es requerido";
-    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) {
-        errors.email = "El email no es válido";
+
+    if (!email) {
+        errors.email = "El email es obligatorio";
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+        errors.email = "Ingresa un email válido, por ejemplo nombre@dominio.cl";
     }
-    if (!values.about) {
-        errors.about = "El mensaje es requerido";
+
+    if (!about) {
+        errors.about = "Cuéntame brevemente tu proyecto";
     }
+
     return errors;
 };
 
@@ -340,7 +355,15 @@ const LandingDisenoUxUi = () => {
                         onSubmit={async (values, { setSubmitting, resetForm }) => {
                             setMensajeEnvio("");
                             try {
-                                const response = await axios.post("/api/sendEmail", values);
+                                // Se envían los valores normalizados para que frontend y backend
+                                // evalúen exactamente el mismo contenido.
+                                const datos = {
+                                    nombre: limpiar(values.nombre),
+                                    telefono: limpiar(values.telefono),
+                                    email: limpiar(values.email),
+                                    about: limpiar(values.about),
+                                };
+                                const response = await axios.post("/api/sendEmail", datos);
                                 // 200 OK → redirige a la página de agradecimiento
                                 if (response.status === 200) {
                                     resetForm();
@@ -360,8 +383,11 @@ const LandingDisenoUxUi = () => {
                             }
                         }}
                     >
-                        {({ isSubmitting }) => (
-                            <Form>
+                        {({ isSubmitting, errors, touched, submitCount }) => (
+                            <Form noValidate>
+                                <p className="font-Inter text-letrablanca text-[13px] mb-2 max-w-2xl mx-auto">
+                                    <span className="text-naranjo">*</span> Todos los campos son obligatorios.
+                                </p>
                                 <div className="max-w-2xl w-full mx-auto">
                                     <label htmlFor="nombre" className="block font-Inter font-medium text-letrablanca text-[14px]">
                                         Nombre <span className="text-naranjo">*</span>
@@ -371,11 +397,16 @@ const LandingDisenoUxUi = () => {
                                         name="nombre"
                                         type="text"
                                         placeholder="Tu nombre"
+                                        autoComplete="name"
+                                        required
+                                        aria-required="true"
                                         aria-label="Nombre"
+                                        aria-invalid={touched.nombre && errors.nombre ? "true" : "false"}
+                                        aria-describedby={touched.nombre && errors.nombre ? "nombre-error" : undefined}
                                         className="mt-1 w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"
                                     />
                                 </div>
-                                <div className="text-[#BF3A0A] flex justify-center">
+                                <div id="nombre-error" role="alert" aria-live="polite" className="text-[#BF3A0A] flex justify-center">
                                     <ErrorMessage name="nombre" />
                                 </div>
                                 <div className="max-w-2xl w-full mx-auto mt-[12px]">
@@ -387,11 +418,16 @@ const LandingDisenoUxUi = () => {
                                         name="telefono"
                                         placeholder="+56 9 1234 5678"
                                         type="tel"
+                                        autoComplete="tel"
+                                        required
+                                        aria-required="true"
                                         aria-label="Teléfono"
+                                        aria-invalid={touched.telefono && errors.telefono ? "true" : "false"}
+                                        aria-describedby={touched.telefono && errors.telefono ? "telefono-error" : undefined}
                                         className="mt-1 w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"
                                     />
                                 </div>
-                                <div className="text-[#BF3A0A] flex justify-center">
+                                <div id="telefono-error" role="alert" aria-live="polite" className="text-[#BF3A0A] flex justify-center">
                                     <ErrorMessage name="telefono" />
                                 </div>
                                 <div className="max-w-2xl w-full mx-auto mt-[12px]">
@@ -403,11 +439,16 @@ const LandingDisenoUxUi = () => {
                                         name="email"
                                         placeholder="tu@email.com"
                                         type="email"
+                                        autoComplete="email"
+                                        required
+                                        aria-required="true"
                                         aria-label="Email"
+                                        aria-invalid={touched.email && errors.email ? "true" : "false"}
+                                        aria-describedby={touched.email && errors.email ? "email-error" : undefined}
                                         className="mt-1 w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"
                                     />
                                 </div>
-                                <div className="text-[#BF3A0A] flex justify-center">
+                                <div id="email-error" role="alert" aria-live="polite" className="text-[#BF3A0A] flex justify-center">
                                     <ErrorMessage name="email" />
                                 </div>
                                 <div className="max-w-2xl w-full mx-auto mt-[12px]">
@@ -420,13 +461,22 @@ const LandingDisenoUxUi = () => {
                                         placeholder="¿Qué producto tienes o quieres construir? ¿Cuál es el problema principal?"
                                         as="textarea"
                                         rows="4"
+                                        required
+                                        aria-required="true"
                                         aria-label="Comentario"
+                                        aria-invalid={touched.about && errors.about ? "true" : "false"}
+                                        aria-describedby={touched.about && errors.about ? "about-error" : undefined}
                                         className="mt-1 w-full rounded-sm bg-[#1E293B] px-3 py-1.5 text-base text-white font-Inter outline outline-1 -outline-offset-1 outline-fondobtnmenu placeholder:text-azulbrillante focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-azulbrillante sm:text-sm/6"
                                     />
                                 </div>
-                                <div className="text-[#BF3A0A] flex justify-center">
+                                <div id="about-error" role="alert" aria-live="polite" className="text-[#BF3A0A] flex justify-center">
                                     <ErrorMessage name="about" />
                                 </div>
+                                {submitCount > 0 && Object.keys(errors).length > 0 && (
+                                    <p role="alert" className="text-center mt-3 font-Inter font-medium text-[#BF3A0A] text-[14px]">
+                                        Revisa los campos marcados antes de enviar.
+                                    </p>
+                                )}
                                 <div className="flex justify-center">
                                     <button
                                         type="submit"
