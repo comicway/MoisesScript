@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation"
 
 const FooterScript = () => {
     const pathname = usePathname() || "/";
-    // En la landing de Paid Media solo se muestra la línea de créditos
-    const esPaidMedia = pathname === "/paidmedia" || pathname.startsWith("/paidmedia/");
+    // En las landings de servicio solo se muestra la línea de créditos
+    const esLanding = pathname === "/paidmedia" || pathname.startsWith("/paidmedia/")
+        || pathname === "/diseno-ux-ui" || pathname.startsWith("/diseno-ux-ui/");
 
     return (
         <>
@@ -25,7 +26,7 @@ const FooterScript = () => {
             </section>
             <footer className="pt-[50px] pb-[35px] bg-black px-4">
                 <div className="container mx-auto">
-                    {!esPaidMedia && (
+                    {!esLanding && (
                         <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 pb-[16px]">
                             <div className="sm:col-span-2">
                                 <div className="flex flex-col">
@@ -57,7 +58,7 @@ const FooterScript = () => {
                             </div>
                         </div>
                     )}
-                    <div className={`grid grid-cols-1 sm:grid-cols-6 gap-5 ${esPaidMedia ? '' : 'border-t border-custom-gray pt-[30px]'}`}>
+                    <div className={`grid grid-cols-1 sm:grid-cols-6 gap-5 ${esLanding ? '' : 'border-t border-custom-gray pt-[30px]'}`}>
                         <div className="sm:col-span-5">
                             <p className="font-Inter font-normal text-white">Diseñado y desarrollado por <span className="font-bold text-naranjo">Moisés Contreras</span></p>
                         </div>
