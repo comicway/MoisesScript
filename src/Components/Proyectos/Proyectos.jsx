@@ -57,7 +57,20 @@ const ProyectoPage = () => {
                                 <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
                             </div>
                         </div>
+            </div>
+            <div className={`mt-[44px] sm:mt-[90px] ${isCategoryVisible('ux')}`}>
+                <Image src="/asset/img/portadatoomics.png" alt="" width={1200} height={630} className="rounded-[20px] h-[330px] w-full object-cover" />
+                <h2 className="text-white font-Oswald text-[27px] mt-[45px] border-b border-azulbrillante pb-[28px]">Rediseño App Toomics</h2>
+                <div className="flex justify-between items-end mt-3">
+                    <span className="text-white font-Oswald text-[18px]">Diseño UX / UI</span>
+                    <div className="flex justify-between">
+                        <Link href='/proyectos/toomics'>
+                            <button className="text-azulbrillante font-Inter font-medium text-[20px]">Ver proyecto</button>
+                        </Link>
+                        <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
                     </div>
+                </div>
+            </div>
                     <div className={`mt-[90px] ${isCategoryVisible('ux')}`}>
                         <Image src="/asset/img/portadacomicapp.png" alt="portada comic app" width={1200} height={630} className="rounded-[20px] h-[330px] w-full object-cover" />
                         <h2 className="text-white font-Oswald text-[27px] mt-[45px] border-b border-azulbrillante pb-[28px]">Comic App</h2>
@@ -65,19 +78,6 @@ const ProyectoPage = () => {
                             <span className="text-white font-Oswald text-[18px]">Diseño UX / UI</span>
                             <div className="flex justify-between">
                                 <Link href='/proyectos/comicapp'>
-                                    <button className="text-azulbrillante font-Inter font-medium text-[20px]">Ver proyecto</button>
-                                </Link>
-                                <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
-                            </div>
-                        </div>
-                    </div>
-                    <div className={`mt-[44px] sm:mt-[90px] ${isCategoryVisible('ux')}`}>
-                        <Image src="/asset/img/portadatoomics.png" alt="" width={1200} height={630} className="rounded-[20px] h-[330px] w-full object-cover" />
-                        <h2 className="text-white font-Oswald text-[27px] mt-[45px] border-b border-azulbrillante pb-[28px]">Rediseño App Toomics</h2>
-                        <div className="flex justify-between items-end mt-3">
-                            <span className="text-white font-Oswald text-[18px]">Diseño UX / UI</span>
-                            <div className="flex justify-between">
-                                <Link href='/proyectos/toomics'>
                                     <button className="text-azulbrillante font-Inter font-medium text-[20px]">Ver proyecto</button>
                                 </Link>
                                 <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
