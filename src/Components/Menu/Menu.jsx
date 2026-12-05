@@ -6,7 +6,7 @@ const Menu = ({ toggle }) => {
 
     return (
         <>
-            <div className="bg-[#D96E11] h-[800px] sm:h-screen px-2">
+            <div className="bg-[#D96E11] h-[800px] sm:h-screen px-2 relative z-10">
                 <div className="container mx-auto">
                     <div className='grid gap-0 gird-cols-1 h-[112px]'>
                         <div className="flex items-center">
