@@ -19,36 +19,45 @@ const datosDescubrimiento = [
 
 const objetivosEntrevista = [
     {
-        titulo: "Validar la efectividad del Habit Stacking",
-        detalle: "Determinar si los usuarios logran integrar la lectura en sus rutinas existentes y si identifican estos momentos como disparadores (triggers) naturales para la lectura digital.",
+        titulo: "Validar el Habit Stacking",
+        detalle: "¿La lectura se ancla a una rutina que ya existe?",
     },
     {
-        titulo: "Evaluar la oportunidad del disparador",
-        detalle: "Analizar la percepción del usuario ante los recordatorios de la app.",
+        titulo: "Medir la oportunidad del trigger",
+        detalle: "¿Qué recordatorio se percibe útil y cuál invasivo?",
     },
     {
         titulo: "Mapear la fricción de acceso",
-        detalle: "Identificar las barreras técnicas y cognitivas que impiden que el usuario inicie su sesión de lectura de forma instantánea, comprometiendo el cumplimiento de sus objetivos diarios.",
+        detalle: "¿Qué impide iniciar la sesión en segundos?",
     },
     {
-        titulo: "Analizar patrones de abandono",
-        detalle: "Comprender las causas raíz por las cuales el usuario, a pesar de tener la intención de leer, termina desviando su atención hacia fuentes de dopamina inmediata en lugar de completar su meta de lectura.",
+        titulo: "Entender el abandono",
+        detalle: "¿Por qué la intención deriva en dopamina inmediata?",
     },
 ];
 
 const preguntasEntrevista = [
-    "Cuéntame sobre una rutina que tengas fija en tu día. ¿Qué haces justo antes o después de esa acción?",
-    "Si pudieras insertar 10 minutos de lectura en tu día sin sentir que te quita tiempo, ¿en qué momento exacto de tu rutina actual encajaría mejor?",
-    "Cuando recibes notificaciones de apps, ¿cuáles decides ignorar y cuáles realmente abres? ¿Qué hace que una sea útil y otra molesta?",
-    "Descríbeme qué sucede cuando intentas leer y algo te detiene. ¿Qué es lo primero que haces para dejar de intentar?",
-    "¿Qué es lo primero que haces cuando sientes que la lectura se volvió pesada? ¿A dónde vas después de cerrar el libro?",
-    "Más allá de lo que te gustaría leer, siendo súper honesto, ¿cuántos libros has logrado terminar completamente en los últimos 3 meses?",
+    "Cuéntame una rutina fija de tu día. ¿Qué haces justo antes o después?",
+    "Si pudieras insertar 10 minutos de lectura sin sentir que pierdes tiempo, ¿en qué momento encajaría?",
+    "¿Qué notificaciones ignoras y cuáles abres? ¿Qué hace útil a una y molesta a la otra?",
+    "Cuando intentas leer y algo te detiene, ¿qué haces para dejar de intentar?",
+    "Cuando la lectura se vuelve pesada, ¿a dónde vas después de cerrar el libro?",
+    "Siendo honesto, ¿cuántos libros terminaste en los últimos 3 meses?",
 ];
 
 const insights = [
-    "El usuario no rechaza las notificaciones por ser intrusivas, sino por ser genéricas. Existe una disposición positiva hacia los recordatorios siempre que actúen como un impulso inmediato y cuantificable.",
-    "El smartphone es visto como un foco de distracción. Para revertirlo, la app debe interrumpir el ocio mediante triggers contextuales y ofrecer gratificación instantánea.",
-    "La principal barrera para iniciar la lectura no es el contenido, sino la percepción de la carga de trabajo. El usuario abandona cuando ve el total de páginas, pero se siente capaz si la tarea se le presenta fragmentada en su tiempo disponible.",
+    {
+        titulo: "Notificaciones",
+        detalle: "El rechazo no es a la interrupción, es al mensaje genérico. Un recordatorio contextual y cuantificable sí se acepta.",
+    },
+    {
+        titulo: "El celular es el rival",
+        detalle: "La app debía interrumpir el ocio con un trigger contextual y entregar recompensa inmediata.",
+    },
+    {
+        titulo: "La carga pesa más que el contenido",
+        detalle: "El total de páginas bloquea; fragmentado en el tiempo disponible, el usuario se siente capaz.",
+    },
 ];
 
 const perfilGeneral = [
@@ -63,97 +72,99 @@ const personas = [
         nombre: "Carla",
         arquetipo: "La Lectora Aspiracional",
         edad: "32 años",
-        contexto: "Profesional en Santiago. Vive entre el ritmo rápido de la oficina y los micro-momentos de ocio en el Metro o el almuerzo.",
+        contexto: "Profesional en Santiago; lee en el Metro y en el almuerzo.",
         cita: "Tengo el libro en el velador, pero termino en Instagram por puro cansancio mental.",
-        dolor: "Fatiga de decisión. Ver un libro grueso la abruma; ante la duda de no saber cuánto tiempo le tomará leer, elige el celular.",
-        meta: "Segmentar y ganar. Filtrar lecturas cortas (5-10 min) y ver su racha crecer (Success Bridge) para obtener la dopamina que antes buscaba en redes sociales.",
+        dolor: "Fatiga de decisión: un libro grueso la abruma y, sin saber cuánto le tomará, elige el celular.",
+        meta: "Filtrar lecturas de 5-10 min y ver crecer su racha (Success Bridge).",
     },
     {
         nombre: "Benjamín",
         arquetipo: "El Procrastinador Abrumado",
         edad: "24 años",
-        contexto: "Chileno, recién titulado de Ingeniería. Vive en un departamento compartido en Providencia, trabaja jornada completa y llega cansado.",
+        contexto: "Recién titulado de Ingeniería, jornada completa y departamento compartido en Providencia.",
         cita: "Quiero leer Sapiens, pero veo que son cientos de páginas y pienso: filo, no alcanzo a avanzar nada ahora. Mejor veo un video de 30 segundos.",
-        dolor: "Parálisis por magnitud. Ver un libro largo le hace sentir que no tiene tiempo, aunque pase 40 minutos en redes sociales.",
-        meta: "Sentir que 5 minutos de lectura valen la pena y cuentan como un avance real.",
+        dolor: "Parálisis por magnitud: siente que no le alcanza el tiempo aunque pase 40 minutos en redes sociales.",
+        meta: "Que 5 minutos de lectura cuenten como un avance real.",
     },
     {
         nombre: "Valentina",
         arquetipo: "La Multitasker Impaciente",
         edad: "31 años",
-        contexto: "Venezolana viviendo en Santiago hace 5 años. Profesional en Marketing, se mueve mucho en Metro y micro. Aprovecha sus tiempos muertos.",
+        contexto: "Marketing; se mueve en Metro y micro, y lee en sus tiempos muertos.",
         cita: "Abro la app en el Metro entre Los Leones y Tobalaba. Si me pide la clave o se queda cargando, cierro la cuestión. Para cuando cargue, ya me tengo que bajar.",
-        dolor: "Fricción técnica de acceso. El login repetitivo o no guardar el párrafo exacto donde quedó le hace sentir que pierde el tiempo configurando en lugar de consumiendo.",
-        meta: "Fricción cero. Abrir y leer en menos de 2 segundos.",
+        dolor: "Fricción de acceso: el login repetitivo o no guardar el párrafo exacto le hacen perder el viaje completo.",
+        meta: "Fricción cero: abrir y leer en menos de 2 segundos.",
     },
     {
         nombre: "Ignacio",
         arquetipo: "El Coleccionista con Fatiga de Decisión",
         edad: "28 años",
-        contexto: "Estudiante de postgrado en Chile. Amante de la tecnología y los gadgets. Está soltero y vive solo, lo que le da mucha libertad pero poca estructura.",
+        contexto: "Estudiante de postgrado, vive solo y sin estructura externa.",
         cita: "Tengo mil libros bajados, pero los miro y no sé cuál empezar. Me falta algo que me diga: Nacho, hoy tienes 5 minutos, lee estas 3 páginas de este libro que ya empezaste.",
-        dolor: "Falta de un disparador claro. Necesita que la app le diga qué hacer en lugar de darle infinitas opciones.",
-        meta: "Filtrar su biblioteca personal por número de páginas para elegir lecturas que se ajusten a su tiempo disponible.",
+        dolor: "Falta de un disparador: necesita que la app decida por él en lugar de darle infinitas opciones.",
+        meta: "Filtrar su biblioteca por páginas según el tiempo disponible.",
     },
 ];
 
 const pmvProblemas = [
-    { titulo: "Fricción de inicio", detalle: "Falta de un disparador (trigger) claro que convierta la intención en acción." },
-    { titulo: "Competencia por atención", detalle: "Alta tasa de distracción digital (redes sociales) frente a la lectura." },
-    { titulo: "Agobio por volumen", detalle: "Bloqueo mental ante la percepción de libros extensos o metas inalcanzables." },
-    { titulo: "Invisibilidad del progreso", detalle: "Dificultad para visualizar el avance, lo que debilita la retención del hábito." },
+    { titulo: "Fricción de inicio", detalle: "Falta un trigger que convierta la intención en acción." },
+    { titulo: "Competencia por atención", detalle: "Las redes ganan la pelea por la dopamina." },
+    { titulo: "Agobio por volumen", detalle: "El libro largo se percibe como meta inalcanzable." },
+    { titulo: "Progreso invisible", detalle: "Sin evidencia de avance, el hábito no se sostiene." },
 ];
 
 const pmvObjetivos = [
-    { titulo: "Sistematizar la lectura", detalle: "Transformar la lectura de un acto de voluntad a un acto de rutina mediante triggers." },
-    { titulo: "Reducir la carga cognitiva", detalle: "Facilitar la toma de decisiones sobre qué y cuánto leer según el contexto del usuario." },
-    { titulo: "Gamificar la constancia", detalle: "Utilizar mecanismos de recompensa visual para fomentar la retención." },
+    { titulo: "Sistematizar la lectura", detalle: "De acto de voluntad a rutina mediante triggers." },
+    { titulo: "Reducir la carga cognitiva", detalle: "Decidir qué y cuánto leer en segundos." },
+    { titulo: "Gamificar la constancia", detalle: "Recompensa visual que sostiene la retención." },
 ];
 
 const pmvImprescindible = [
-    { titulo: "Dashboard de Éxito (Success Bridge)", detalle: "Visualización clara de la racha diaria para generar compromiso." },
-    { titulo: "Gestor de Biblioteca", detalle: "Registro y administración de libros (título, autor, progreso actual)." },
-    { titulo: "Sistema de Triggers", detalle: "Configuración de notificaciones push vinculadas a un hábito existente (ej. almorzar)." },
-    { titulo: "Contador de Progreso", detalle: "Registro de páginas leídas por sesión para alimentar la racha." },
+    { titulo: "Success Bridge", detalle: "Racha diaria visible que genera compromiso." },
+    { titulo: "Gestor de biblioteca", detalle: "Libro, autor y progreso actual." },
+    { titulo: "Sistema de triggers", detalle: "Push anclado a un hábito existente (ej. almorzar)." },
+    { titulo: "Contador de progreso", detalle: "Páginas por sesión que alimentan la racha." },
 ];
 
 const pmvDeseable = [
-    { titulo: "Filtro por Disponibilidad (Smart Filter)", detalle: "Selección de libros basada en la cantidad de páginas o tiempo estimado." },
-    { titulo: "Notificaciones Adaptativas (IA)", detalle: "Triggers personalizados que aprenden de los momentos de mayor éxito del usuario." },
-    { titulo: "Micro-Metas Personalizables", detalle: "Definir objetivos pequeños (ej. 3 páginas al día) para reducir la ansiedad." },
-    { titulo: "Estatus Visual de Biblioteca", detalle: "Etiquetas dinámicas (Lectura actual, Pendiente, Terminado)." },
+    { titulo: "Smart Filter", detalle: "Sugerencia de libros por páginas o tiempo disponible." },
+    { titulo: "Notificaciones adaptativas (IA)", detalle: "Aprenden los momentos de mayor éxito del usuario." },
+    { titulo: "Micro-metas", detalle: "3 páginas al día para bajar la ansiedad." },
+    { titulo: "Estatus de biblioteca", detalle: "Lectura actual, Pendiente y Terminado." },
 ];
 
 const tareasFlujo = [
     {
         nombre: "Registro de ejemplar",
-        objetivo: "Registro de ejemplar en la biblioteca personal para organización del catálogo digital.",
+        objetivo: "Sumar un libro físico a la biblioteca personal.",
         pasos: [
-            "El usuario inicia la aplicación y visualiza el Home.",
-            "Acciona el botón Registrar / Cargar libro.",
-            "Ingresa el título en el buscador y ejecuta la búsqueda.",
-            "Selecciona el título correcto y hace clic en Agregar libro.",
-            "El usuario marca el libro como Lectura en progreso.",
+            "Abre el Home.",
+            "Toca Registrar libro.",
+            "Busca el título y elige el correcto.",
+            "Toca Agregar libro.",
+            "Marca el libro como En progreso.",
         ],
     },
     {
         nombre: "Configuración del hábito",
-        objetivo: "Vinculación de hábito existente y configuración de disparador (trigger) de lectura.",
+        objetivo: "Anclar la lectura a un hábito existente y definir el trigger.",
         pasos: [
-            "El usuario se encuentra en la pantalla de inicio.",
-            "Acciona el botón Configurar hábito.",
-            "Selecciona un hábito previo (ej. almorzar) y hace clic en Guardar.",
+            "Abre el Home.",
+            "Toca Configurar hábito.",
+            "Elige un hábito previo (ej. almorzar).",
+            "Guarda el recordatorio.",
             "Inicia el cronómetro de lectura.",
         ],
     },
     {
         nombre: "Sesión de lectura",
-        objetivo: "Ejecución de sesión de lectura mediante micro-metas de tiempo.",
+        objetivo: "Leer en una micro-sesión de tiempo acotado.",
         pasos: [
-            "El usuario inicia la aplicación tras el disparador.",
-            "Acciona el botón Leer.",
-            "Define la duración de la sesión (minutos) y hace clic en Empezar.",
-            "Inicia el Timer y comienza la sesión de lectura activa.",
+            "Llega desde el trigger.",
+            "Toca Leer.",
+            "Define los minutos de la sesión.",
+            "Toca Empezar.",
+            "El timer queda activo.",
         ],
     },
 ];
@@ -177,70 +188,70 @@ const metricasValidacion = [
 
 const objetivosValidacion = [
     {
-        objetivo: "Medir si el usuario logra completar las tareas críticas (Registro, Configuración y Sesión de lectura) sin asistencia y en el menor número de clics posible.",
-        resultado: "Se alcanzó un 100% de éxito en las tareas críticas sin asistencia externa. La navegación resultó altamente intuitiva, permitiendo completar los flujos con el mínimo de clics.",
+        objetivo: "¿Se completan las tareas críticas sin asistencia y con el mínimo de clics?",
+        resultado: "100% de éxito sin ayuda externa: el flujo es intuitivo y se resuelve en pocos clics.",
     },
     {
-        objetivo: "Recopilar feedback cualitativo y comportamientos inesperados que permitan priorizar los cambios de diseño antes de pasar al prototipo de alta fidelidad.",
-        resultado: "El feedback permitió priorizar el Smart Filter para mitigar la parálisis por elección. Se descubrieron comportamientos inesperados, como el deseo de carga masiva de libros y la necesidad de recompensas visuales (gamificación).",
+        objetivo: "¿Qué prioriza el feedback cualitativo antes del prototipo de alta fidelidad?",
+        resultado: "El Smart Filter subió como prioridad frente a la parálisis por elección; aparecieron la carga masiva de libros y la necesidad de recompensa visual.",
     },
     {
-        objetivo: "Detectar momentos de fricción o confusión durante la interacción que generen estados de frustración, identificando los obstáculos que impiden completar las tareas de manera fluida y satisfactoria.",
-        resultado: "Se detectaron barreras cognitivas ante el agobio por volumen de páginas y fricciones ergonómicas en el uso a una mano. Estos hallazgos impulsaron el rediseño de la zona de interacción inferior para mejorar la accesibilidad en contextos de movimiento.",
+        objetivo: "¿Dónde aparecen la fricción y la frustración durante la interacción?",
+        resultado: "Agobio por volumen de páginas y fricción ergonómica a una mano; se rediseñó la zona inferior para leer en movimiento.",
     },
 ];
 
 const tareasTest = [
-    "Acabas de comprar un libro físico y quieres empezar a trackearlo en la app. Muéstrame cómo lo añadirías a tu biblioteca.",
-    "Sientes que siempre se te olvida leer después de almuerzo. Configura un recordatorio para las 2:00 PM que te ayude a crear ese hábito.",
-    "Tienes 10 minutos antes de tu próxima reunión. Usa la app para elegir algo que leer y comienza el cronómetro.",
+    "Compraste un libro físico y quieres trackearlo. Muéstrame cómo lo agregas a tu biblioteca.",
+    "Siempre se te olvida leer después de almuerzo. Configura un recordatorio para las 2:00 PM.",
+    "Tienes 10 minutos antes de tu próxima reunión. Elige algo que leer y comienza el cronómetro.",
 ];
 
 const hallazgos = [
     {
         hallazgo: "Falta de confirmación de bloque horario",
         severidad: "BAJA",
-        evidencia: "A pesar de ser formato 24 h, los usuarios pausaron al seleccionar 02:00 vs 14:00 para asegurar que coincidiera con su hábito (ej. almuerzo).",
-        decision: "Añadir una etiqueta dinámica que indique el momento del día (ej. 14:00 - Tarde) para eliminar el cálculo mental.",
+        evidencia: "Aun en formato 24 h, los usuarios pausaron al elegir 02:00 vs 14:00 para confirmar que coincidía con su hábito (ej. almuerzo).",
+        decision: "Etiqueta dinámica del momento del día (ej. 14:00 - Tarde) para eliminar el cálculo mental.",
     },
     {
         hallazgo: "Parálisis de elección en el Timer",
         severidad: "ALTA",
         evidencia: "Usuarios con muchos libros (Javiera y Sebastián) no sabían qué leer al iniciar el cronómetro de 10 minutos.",
-        decision: "Implementar el Smart Filter para sugerir un libro de la biblioteca según el tiempo ingresado en el Timer.",
+        decision: "Smart Filter que sugiere un libro de la biblioteca según el tiempo ingresado en el Timer.",
     },
     {
         hallazgo: "Ergonomía en movimiento",
         severidad: "MEDIA",
-        evidencia: "Andrea (Línea 4 del Metro) tuvo dificultad para alcanzar botones superiores con una sola mano.",
-        decision: "Bajar los controles de Cargar y Configurar a una zona de fácil acceso para el pulgar (Bottom Navigation).",
+        evidencia: "Andrea (Línea 4 del Metro) no alcanzaba los botones superiores con una sola mano.",
+        decision: "Bajar Cargar y Configurar a la zona del pulgar (Bottom Navigation).",
     },
     {
         hallazgo: "Notificaciones predictivas",
         severidad: "MEDIA",
         evidencia: "Los usuarios rechazan recordatorios invasivos, pero aceptan sugerencias de oportunidad basadas en sus metas.",
-        decision: "Cambiar el copy del trigger por uno basado en micro-metas: Solo 10 minutos para mantener tu racha.",
+        decision: "Copy basado en micro-metas: «Solo 10 minutos para mantener tu racha».",
     },
     {
         hallazgo: "Feedback dopaminérgico",
         severidad: "MEDIA",
         evidencia: "Perfiles como Diego y Javier esperan una señal clara de Misión Cumplida al terminar el tiempo.",
-        decision: "Crear una pantalla de cierre con animación del Success Bridge y un resumen del progreso diario.",
+        decision: "Pantalla de cierre con animación del Success Bridge y resumen del progreso del día.",
     },
 ];
 
 const aprendizajes = [
     {
         titulo: "La barrera es la carga percibida, no el contenido",
-        detalle: "Los usuarios no abandonan porque el libro no les interese, sino porque el total de páginas se percibe como una tarea imposible. Fragmentar la lectura en micro-metas cambia por completo la disposición a empezar.",
+        detalle: "El usuario no abandona por desinterés, sino porque el total de páginas se ve como una tarea imposible. Fragmentar en micro-metas cambia la disposición a empezar.",
     },
     {
         titulo: "El recordatorio debe ser contextual y cuantificable",
-        detalle: "Un aviso genérico se ignora. Un aviso anclado a un hábito existente y con una meta concreta (10 minutos, 3 páginas) se percibe como una ayuda y no como una interrupción.",
+        detalle: "Un aviso genérico se ignora; anclado a un hábito y con meta concreta (10 minutos, 3 páginas) se percibe como ayuda, no como interrupción.",
     },
     {
         titulo: "El contexto de uso manda sobre la estética",
-        detalle: "Probar con personas leyendo en el Metro y con una sola mano reordenó la jerarquía de la interfaz: las acciones principales debían vivir en la zona del pulgar, no en la parte superior de la pantalla.",
+        detalle: "Probar a una mano y en el Metro reordenó la jerarquía: las acciones principales debían vivir en la zona del pulgar.",
     },
 ];
 
@@ -301,7 +312,7 @@ const MegaBook = () => {
             <div className="bg-gradient-to-tr from-[#456173] to-[#45617300] py-[60px] sm:py-[126px] mt-24 px-2">
                 <section className="container mx-auto">
                     <div className="grid grid-cols-1">
-                        <p className="font-Inter text-letrablanca text-lg mb-4">MegaBook es una aplicación en React JS diseñada para construir el hábito de lectura desde cero mediante psicología del comportamiento y gamificación. El proyecto aplicó la metodología Lean UX para validar rápidamente las necesidades reales de los lectores y alcanzar así su primera fase de interacción.</p>
+                        <p className="font-Inter text-letrablanca text-lg mb-4">MegaBook es una app en React JS que convierte la intención de leer en hábito diario mediante psicología del comportamiento y gamificación. Se validó con Lean UX antes de diseñar la primera pantalla.</p>
                         <p className="font-Inter text-letrablanca text-lg mb-4">Explora la aplicación en producción, el prototipo navegable o el repositorio en <strong>GitHub</strong>:</p>
                         <div className="flex flex-col items-start gap-4">
                             <a href="https://www.megabook.cl/" target="_blank" rel="noopener noreferrer">
@@ -348,10 +359,10 @@ const MegaBook = () => {
             {/* Proceso de diseño: Descubrimiento → Definición → Ideación → Prototipado → Validación → Resultados */}
             <div className="container mx-auto px-2 mt-24">
                 <h2 className="font-Oswald font-medium text-white text-[34px] sm:text-[42px]">El proceso de diseño</h2>
-                <p className="font-Inter text-letrablanca text-lg mt-4">Seis fases de Lean UX, desde las entrevistas hasta la validación del prototipo. Cada fase explica qué se hizo, por qué se tomó esa decisión y qué se aprendió antes de avanzar.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-4">Seis fases de Lean UX, de las entrevistas a la validación del prototipo. Cada una resume qué se hizo, por qué y qué se aprendió.</p>
                 <p className="font-Inter text-letrablanca text-lg italic flex gap-3 mt-6">
                     <span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 bg-naranjo" />
-                    <span>El reto: la intención de leer existe, pero se pierde frente al celular. El producto debía convertir esa intención en un hábito sostenible dentro de los micro-momentos del día.</span>
+                    <span>El reto: la intención de leer existe, pero se pierde frente al celular. Había que convertirla en hábito dentro de los micro-momentos del día.</span>
                 </p>
                 <nav aria-label="Fases del proceso de diseño" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-8">
                     {fasesIndice.map((fase) => (
@@ -366,10 +377,10 @@ const MegaBook = () => {
             <Fase
                 numero="1"
                 titulo="Descubrimiento"
-                resumen="Escuchar antes de diseñar: 10 entrevistas semiestructuradas para entender por qué la intención de leer no se convierte en hábito."
-                seHizo="10 entrevistas semiestructuradas con un guion de 6 preguntas, definición de 4 objetivos de investigación, perfil general del lector y construcción de 3 proto-personas más 1 user persona."
-                porQue="El hábito de lectura falla por razones conductuales, no por falta de contenido. Antes de proponer pantallas había que identificar los disparadores, las barreras y el momento exacto en que la lectura pierde frente al celular."
-                seAprendio="La barrera principal no es el contenido, sino la percepción de la carga. El smartphone es el principal competidor y, al mismo tiempo, el canal donde debía ocurrir la solución."
+                resumen="Escuchar antes de diseñar: 10 entrevistas semiestructuradas para entender por qué la intención de leer no se vuelve hábito."
+                seHizo="10 entrevistas semiestructuradas, 4 objetivos de investigación y 4 perfiles: 3 proto-personas más 1 user persona."
+                porQue="El hábito no falla por falta de contenido, sino por razones conductuales. Había que encontrar el disparador, la barrera y el momento exacto en que la lectura pierde contra el celular."
+                seAprendio="La barrera es la carga percibida, no el libro. El celular era el competidor y, a la vez, el canal donde debía vivir la solución."
             >
                 <Subtitulo>Hallazgos de la investigación</Subtitulo>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 mt-5">
@@ -381,9 +392,9 @@ const MegaBook = () => {
                 <Subtitulo>Insights que guiaron el diseño</Subtitulo>
                 <ul className="space-y-4 mt-5">
                     {insights.map((insight) => (
-                        <li key={insight} className="flex gap-3 font-Inter text-letrablanca text-[16px] leading-relaxed">
+                        <li key={insight.titulo} className="flex gap-3 font-Inter text-letrablanca text-[16px] leading-relaxed">
                             <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-azulbrillante" />
-                            <span>{insight}</span>
+                            <span><strong className="text-white font-bold">{insight.titulo}:</strong> {insight.detalle}</span>
                         </li>
                     ))}
                 </ul>
@@ -453,15 +464,15 @@ const MegaBook = () => {
             <Fase
                 numero="2"
                 titulo="Definición"
-                resumen="Convertir los hallazgos en un alcance acotado: hipótesis, perfil y un PMV que resuelve solo lo indispensable."
-                seHizo="Redacción de la hipótesis del proyecto, consolidación del perfil del lector y definición del Producto Mínimo Viable separando funcionalidades imprescindibles de deseables."
-                porQue="Lean UX exige validar rápido. Un alcance acotado permitía probar el núcleo del producto (trigger, registro y progreso) sin invertir en funciones que nadie había pedido."
-                seAprendio="El valor está en el disparador y en el progreso visible, no en la cantidad de funciones. Cada funcionalidad deseable debía justificarse con una barrera concreta detectada en las entrevistas."
+                resumen="De hallazgos a alcance acotado: una hipótesis y un PMV que ataca solo la barrera."
+                seHizo="Hipótesis del proyecto, perfil del lector consolidado y PMV con funcionalidades separadas entre imprescindibles y deseables."
+                porQue="Lean UX exige validar rápido: probar el núcleo (trigger, registro y progreso) sin invertir en funciones que nadie había pedido."
+                seAprendio="El valor está en el disparador y en el progreso visible, no en la cantidad de funciones. Cada función deseable debía justificarse con una barrera real."
             >
                 <Subtitulo>Hipótesis</Subtitulo>
                 <blockquote className="font-Inter text-letrablanca text-lg leading-relaxed flex gap-3 mt-5">
                     <span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 bg-azulbrillante" />
-                    <span>Al desarrollar una aplicación enfocada en mitigar las distracciones digitales y fomentar la lectura (trigger), lograremos que las personas con hábitos fragmentados fortalezcan su constancia lectora; sabremos que hemos tenido éxito cuando veamos un aumento sostenido en el tiempo de lectura semanal y en la frecuencia de apertura de la app por parte de los usuarios.</span>
+                    <span>Si un lector con hábitos fragmentados recibe un trigger anclado a su rutina y ve su progreso, su constancia aumenta. <strong className="text-white font-bold">Éxito =</strong> más minutos de lectura semanal y más aperturas sostenidas de la app.</span>
                 </blockquote>
 
                 <Subtitulo>Producto Mínimo Viable</Subtitulo>
@@ -510,10 +521,10 @@ const MegaBook = () => {
             <Fase
                 numero="3"
                 titulo="Ideación"
-                resumen="Traducir los insights en un recorrido mínimo: registrar un libro, activar un recordatorio y leer en micro-sesiones."
-                seHizo="Construcción del moodboard y la paleta de referencia, definición de los principios visuales y diseño de 3 taskflows con sus entradas, acciones y salidas."
-                porQue="Antes de dibujar pantallas había que resolver el recorrido. Los taskflows permitieron detectar pasos innecesarios y asegurar que cada tarea cupiera en un micro-momento."
-                seAprendio="Cada paso extra era una salida. El flujo debía reducirse a lo mínimo: abrir, elegir y leer; cualquier configuración adicional tenía que ocurrir una sola vez."
+                resumen="Del insight al recorrido mínimo: registrar un libro, activar el recordatorio y leer en micro-sesiones."
+                seHizo="Moodboard y paleta de referencia, principios visuales y 3 taskflows con entrada, acciones y salida."
+                porQue="Diseñar el recorrido antes de las pantallas expuso pasos innecesarios: cada tarea debía caber en un micro-momento."
+                seAprendio="Cada paso extra era una salida. Abrir, elegir y leer; todo lo demás se configura una sola vez."
             >
                 <Subtitulo>Dirección visual</Subtitulo>
                 <figure className="mt-5 bg-gradient-to-tr from-[#456173] to-[#45617300] py-[20px] px-2">
@@ -550,9 +561,9 @@ const MegaBook = () => {
                 numero="4"
                 titulo="Prototipado"
                 resumen="De wireframes a alta fidelidad: jerarquía, componentes y decisiones de interacción pensadas para usar la app con una sola mano."
-                seHizo="Wireframes de baja fidelidad de 5 pantallas, un UI kit con los componentes base, el prototipo de alta fidelidad y ajustes de interacción documentados."
+                seHizo="5 wireframes de baja fidelidad, un UI kit con los componentes base, el prototipo de alta fidelidad y los ajustes de interacción documentados."
                 porQue="Probar jerarquía y ergonomía en baja fidelidad es más barato que corregirlas en código. El UI kit aseguraba consistencia antes de escalar el número de pantallas."
-                seAprendio="La zona del pulgar manda. Las acciones principales debían vivir en la parte baja de la pantalla, y el contenido relevante no podía quedar tapado por los controles."
+                seAprendio="La zona del pulgar manda: las acciones principales van abajo y el contenido no puede quedar tapado por los controles."
             >
                 <Subtitulo>Wireframes en baja fidelidad</Subtitulo>
                 <figure className="mt-5 bg-gradient-to-tr from-[#456173] to-[#45617300] py-[20px] px-2">
@@ -563,7 +574,7 @@ const MegaBook = () => {
                 <Subtitulo>UI kit y componentes</Subtitulo>
                 <figure className="mt-5 bg-gradient-to-tr from-[#456173] to-[#45617300] py-[20px] px-2">
                     <img className="m-auto w-full max-w-[640px] h-auto" src="/asset/img/Componentes.png" alt="Componentes del UI kit de MegaBook: racha diaria y semanal, barra inferior, referencia de libro, botón principal, temporizador, time picker y dato curioso" loading="lazy" decoding="async" />
-                    <figcaption className="font-Inter text-letrablanca text-sm mt-4 px-4 text-center">Racha diaria y semanal, barra inferior, referencia de libro, botón principal, temporizador, time picker y dato curioso. El componente de dato curioso comunica: «Leer solo 15 minutos al día puede ayudarte a terminar hasta 20 libros al año».</figcaption>
+                    <figcaption className="font-Inter text-letrablanca text-sm mt-4 px-4 text-center">Racha diaria y semanal, barra inferior, referencia de libro, botón principal, temporizador, time picker y dato curioso («Leer 15 minutos al día puede ayudarte a terminar hasta 20 libros al año»).</figcaption>
                 </figure>
 
                 <Subtitulo>Prototipo de alta fidelidad</Subtitulo>
@@ -590,10 +601,10 @@ const MegaBook = () => {
             <Fase
                 numero="5"
                 titulo="Validación"
-                resumen="Probar el prototipo con 10 personas, medir el éxito de las tareas y convertir cada fricción en una decisión de diseño."
-                seHizo="Prueba de usabilidad con 10 participantes, 3 tareas críticas, medición de tasa de éxito, satisfacción y escala SUS, más una matriz de hallazgos priorizada por severidad."
-                porQue="El objetivo era comprobar que el flujo se completara sin asistencia y obtener evidencia para priorizar correcciones antes de pasar al prototipo definitivo."
-                seAprendio="El flujo se entiende, pero el copy y la ergonomía generan fricción. El feedback dopaminérgico también es parte del producto: cerrar la sesión con una recompensa clara sostiene la constancia."
+                resumen="10 personas, 3 tareas críticas: cada fricción se convirtió en una decisión de diseño."
+                seHizo="Test de usabilidad con 10 participantes, 3 tareas críticas, tasa de éxito, satisfacción, escala SUS y matriz de hallazgos priorizada por severidad."
+                porQue="Comprobar que el flujo se completa sin asistencia y obtener evidencia para priorizar correcciones antes del prototipo definitivo."
+                seAprendio="El flujo se entiende, pero el copy y la ergonomía generan fricción. Cerrar la sesión con una recompensa clara también sostiene la constancia."
             >
                 <Subtitulo>Métricas del test</Subtitulo>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 mt-5">
@@ -601,7 +612,7 @@ const MegaBook = () => {
                         <Dato key={metrica.etiqueta} valor={metrica.valor} etiqueta={metrica.etiqueta} />
                     ))}
                 </div>
-                <p className="font-Inter text-letrablanca text-sm mt-3">Escala SUS: el producto es percibido como altamente útil y sencillo. Pregunta aplicada: ¿Qué tan fácil te pareció usar esta aplicación para crear un hábito?</p>
+                <p className="font-Inter text-letrablanca text-sm mt-3">Escala SUS: producto percibido como altamente útil y sencillo. Pregunta aplicada: ¿Qué tan fácil te pareció usar esta aplicación para crear un hábito?</p>
 
                 <Subtitulo>Objetivos y resultados</Subtitulo>
                 <div className="grid grid-cols-1 gap-5 mt-5">
@@ -650,24 +661,24 @@ const MegaBook = () => {
             <Fase
                 numero="6"
                 titulo="Resultados y aprendizajes"
-                resumen="Cerrar el ciclo con evidencia: qué se validó, qué se corrigió y qué se llevaría al siguiente ciclo de diseño."
-                seHizo="Consolidación de métricas, iteración del prototipo sobre los hallazgos de mayor severidad y entrega de un prototipo navegable con las mejoras priorizadas."
-                porQue="Un caso de estudio no termina en el test. El valor está en demostrar que cada hallazgo se transformó en una decisión concreta y verificable."
-                seAprendio="100% de éxito no significa producto terminado. La percepción de carga y el contexto de uso pesan más que la cantidad de funciones al momento de sostener un hábito."
+                resumen="Cerrar el ciclo con evidencia: qué se validó, qué se corrigió y qué sigue."
+                seHizo="Métricas consolidadas, prototipo iterado sobre los hallazgos de mayor severidad y versión navegable con las mejoras priorizadas."
+                porQue="Un caso de estudio no termina en el test: el valor está en demostrar que cada hallazgo se volvió una decisión verificable."
+                seAprendio="100% de éxito no significa producto terminado. La carga percibida y el contexto de uso pesan más que la cantidad de funciones para sostener un hábito."
             >
                 <Subtitulo>Impacto de la validación</Subtitulo>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5">
                     <div className="border border-azulbrillante border-b-4 p-6 bg-gradient-to-t from-[#45617350] to-[#45617300]">
                         <p className="font-Oswald font-bold text-naranjo text-[44px] sm:text-[52px] leading-none">100%</p>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">De las tareas críticas se completaron sin asistencia externa, con el mínimo de clics.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">De las tareas críticas, sin asistencia y con el mínimo de clics.</p>
                     </div>
                     <div className="border border-azulbrillante border-b-4 p-6 bg-gradient-to-t from-[#45617350] to-[#45617300]">
                         <p className="font-Oswald font-bold text-naranjo text-[44px] sm:text-[52px] leading-none">82%</p>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">De satisfacción promedio, con puntajes que oscilaron entre el 70% y el 95%.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">De satisfacción promedio, con puntajes entre 70% y 95%.</p>
                     </div>
                     <div className="border border-azulbrillante border-b-4 p-6 bg-gradient-to-t from-[#45617350] to-[#45617300]">
                         <p className="font-Oswald font-bold text-naranjo text-[44px] sm:text-[52px] leading-none">4.2</p>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">En la escala SUS: el producto se percibe como altamente útil y sencillo.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Escala SUS: producto útil y sencillo de usar.</p>
                     </div>
                 </div>
 
@@ -683,7 +694,7 @@ const MegaBook = () => {
 
                 <div className="border border-azulbrillante border-b-4 p-6 mt-8 bg-gradient-to-t from-[#45617350] to-[#45617300]">
                     <h4 className="font-Oswald font-bold text-white text-[23px]">Siguiente paso</h4>
-                    <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Incorporar el Smart Filter y la pantalla de cierre con recompensa en el prototipo de alta fidelidad, y repetir el test con foco en la retención semanal.</p>
+                    <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Incorporar el Smart Filter y la pantalla de cierre con recompensa al prototipo de alta fidelidad, y repetir el test con foco en la retención semanal.</p>
                     <a href="https://www.figma.com/proto/AySPPkvqW3aVlY9kAmePuA/App-Habitos-Lectura?node-id=252-487&t=JoFhb74fzbsdCtGu-1&scaling=min-zoom&content-scaling=fixed&page-id=190%3A219&starting-point-node-id=252%3A487&hotspot-hints=0" target="_blank">
                         <button className="h-[38px] w-[150px] mt-4 border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px]">Ver prototipo</button>
                     </a>

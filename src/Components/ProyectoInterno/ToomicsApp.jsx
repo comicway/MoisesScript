@@ -14,9 +14,9 @@ const fasesIndice = [
 ];
 
 const perfilEntrevistas = [
-    "Intereses hacia los cómics y el manga: todos consumen semanalmente este tipo de entretenimiento.",
-    "Jóvenes entre 26 y 33 años.",
-    "La mayoría son profesionales del sector humanístico: diseñadores gráficos, creativos, publicistas e ilustradores.",
+    "Consumen cómics y manga cada semana.",
+    "Jóvenes de 26 a 33 años.",
+    "Profesionales del sector humanístico: diseño gráfico, creatividad, publicidad e ilustración.",
 ];
 
 const comentariosEntrevistas = [
@@ -42,7 +42,7 @@ const datosEncuestas = [
 ];
 
 const gustosEncuesta = [
-    "Facilidad de lectura: se puede leer desde el móvil.",
+    "Se lee cómodo desde el móvil.",
     "No tiene publicidad.",
     "Variedad de historias.",
 ];
@@ -55,22 +55,26 @@ const disgustosEncuesta = [
 const journeyEtapas = [
     {
         etapa: "Login y registro",
-        pasos: ["Elegir método de registro.", "Ingresar a la app.", "Ver el onboarding."],
+        inicio: 1,
+        pasos: ["Elige método de registro.", "Entra a la app.", "Ve el onboarding."],
         emocion: "Positiva",
     },
     {
         etapa: "Búsqueda de una serie",
-        pasos: ["Ir a la sesión de género.", "Seleccionar un género.", "Seleccionar una serie."],
+        inicio: 4,
+        pasos: ["Entra a la sección de género.", "Elige un género.", "Elige una serie."],
         emocion: "Neutra",
     },
     {
         etapa: "Lectura de la serie",
-        pasos: ["Descripción de la serie.", "Lectura de capítulo.", "Puntuar un capítulo.", "Comentar un capítulo.", "Ir al siguiente capítulo."],
+        inicio: 7,
+        pasos: ["Lee la descripción de la serie.", "Lee el capítulo.", "Lo puntúa y comenta.", "Pasa al siguiente capítulo."],
         emocion: "Negativa",
     },
     {
         etapa: "Suscripción y recomendación",
-        pasos: ["Suscribirse a un plan.", "Compartir una serie."],
+        inicio: 11,
+        pasos: ["Se suscribe a un plan.", "Paga la suscripción.", "Comparte una serie."],
         emocion: "Negativa",
     },
 ];
@@ -78,19 +82,19 @@ const journeyEtapas = [
 const oportunidadesJourney = [
     {
         etapa: "Login y registro",
-        detalle: "Creación de un onboarding y uso de atajos rápidos para iniciar sesión.",
+        detalle: "Onboarding breve y atajos para iniciar sesión.",
     },
     {
         etapa: "Búsqueda de una serie",
-        detalle: "Agrandar o dar más visibilidad a los géneros y hacer los filtros de género más amigables de como están ahora.",
+        detalle: "Géneros con más visibilidad y filtros más claros.",
     },
     {
         etapa: "Lectura de la serie",
-        detalle: "Al seleccionar una serie, ofrecer la opción de mirar su descripción general. Dentro de un capítulo, un botón para volver atrás o ir a la descripción de la serie; un campo para comentar un capítulo o una serie completa; y unificar el menú de navegación de capítulo siguiente o anterior tras leer.",
+        detalle: "Botón de vuelta a la ficha de la serie, comentarios sin salir del capítulo y un solo menú de navegación al terminar.",
     },
     {
         etapa: "Suscripción y recomendación",
-        detalle: "Determinar otros tipos de modelo de suscripción, ofrecer más opciones de pago y agregar un botón para compartir una serie o un capítulo.",
+        detalle: "Nuevos modelos de pago y un botón para compartir serie o capítulo.",
     },
 ];
 
@@ -103,15 +107,15 @@ const metricasTreeTesting = [
 const tareasTreeTesting = [
     {
         nombre: "Tarea 1",
-        enunciado: "Es tu primera vez en la app y quieres ver los webcomics disponibles de acción, ¿en qué parte de la sesión de la app irías?",
+        enunciado: "Primera vez en la app: buscas webcomics de acción. ¿Dónde entrarías?",
         camino: "App Toomics → Género → Acción",
-        desvio: "1 participante tuvo un camino o una elección errónea (Recomendados, Mi cuenta).",
+        desvio: "1 participante se desvió (Recomendados, Mi cuenta).",
     },
     {
         nombre: "Tarea 2",
-        enunciado: "Ya tienes tiempo leyendo comics en la app, pero ahora quieres ver los que has marcado como favoritos, ¿en qué parte de la sesión de la app irías?",
+        enunciado: "Ya llevas tiempo leyendo: quieres ver tus favoritos. ¿Dónde entrarías?",
         camino: "App Toomics → Mis favoritos",
-        desvio: "1 participante se devolvió en su elección (Leído recientemente).",
+        desvio: "1 participante se devolvió (Leído recientemente).",
     },
 ];
 
@@ -176,25 +180,25 @@ const matriz = [
 const taskFlows = [
     {
         nombre: "Pagar una suscripción",
-        contexto: "A Iván le han gustado varias series de lectura gratuita; ahora desea pagar una suscripción para poder ver las series completas sin restricción.",
+        contexto: "Iván quiere pagar para leer las series completas sin restricción.",
         pasos: [
-            "Ha abierto la aplicación y está en el home.",
-            "Va a la sesión de género.",
-            "Filtra todas las series de acción.",
-            "Selecciona una serie.",
-            "Al llegar a un capítulo bloqueado, le aparece la pantalla de suscripción.",
-            "Selecciona una suscripción y paga.",
+            "Abre la app (Home).",
+            "Entra a la sección de género.",
+            "Filtra las series de acción.",
+            "Elige una serie.",
+            "Llega a un capítulo bloqueado y ve la suscripción.",
+            "Elige un plan y paga.",
         ],
     },
     {
         nombre: "Seleccionar una serie recomendada",
-        contexto: "Marta acaba de leer una serie y ahora quiere leer la mejor serie de la aplicación. Va a las opciones recomendadas y selecciona una serie nueva.",
+        contexto: "Marta termina una serie y busca la mejor valorada de la app.",
         pasos: [
-            "Ha abierto la aplicación y está en el home.",
-            "Va a la sesión de recomendados.",
-            "Ve la lista de Top 10.",
-            "Selecciona una serie de la lista para ver su descripción.",
-            "Elige el primer capítulo y empieza a leer la serie.",
+            "Abre la app (Home).",
+            "Entra a recomendados.",
+            "Revisa el Top 10.",
+            "Abre la ficha de una serie.",
+            "Lee el primer capítulo.",
         ],
     },
 ];
@@ -202,15 +206,15 @@ const taskFlows = [
 const circuloDeOro = [
     {
         nivel: "Qué",
-        detalle: "Cada uno de nuestros webcomics será leído por medio de una aplicación para celular. El formato es colorido y la lectura se adapta, o está pensada, para que se lea lo más cómodo posible en un móvil. El espacio no es el límite.",
+        detalle: "Webcomics en formato vertical, a color y pensados para leerse cómodos en el celular. El espacio no es el límite.",
     },
     {
         nivel: "Cómo",
-        detalle: "Por medio de la calidad de cada serie, en su historia e ilustración. Nuestro valor se centra en dar una experiencia única a los lectores, para que siempre encuentren lo que están buscando.",
+        detalle: "Calidad de historia e ilustración para dar una experiencia de lectura única.",
     },
     {
         nivel: "Porqué",
-        detalle: "Alcanzar los corazones de los lectores en todo lugar y en toda ocasión, para que puedan leer historias de calidad con la mejor experiencia de lectura posible.",
+        detalle: "Llegar al corazón de los lectores en todo lugar y ocasión, con historias de calidad.",
     },
 ];
 
@@ -253,33 +257,48 @@ const componentesUI = [
 const insightsTesteo = [
     {
         tarea: "Tarea 1",
-        enunciado: "Te han gustado varias series de lectura gratuita; ahora deseas pagar una suscripción para poder ver las series completas sin restricción.",
-        insight: "Es fácil llegar a la modal de pago, pero los usuarios quieren tener más series gratuitas para leer.",
+        enunciado: "Pagar la suscripción para leer series completas.",
+        insight: "Llegar al pago es fácil; el reclamo es tener más series gratis.",
         eficiencia: "95%",
         eficacia: "15 s",
     },
     {
         tarea: "Tarea 2",
-        enunciado: "Acabas de leer una serie y ahora quieres leer la mejor serie de la aplicación. Vas a las opciones recomendadas y seleccionas una serie nueva.",
-        insight: "Actividad fácil: los íconos y rótulos de la app son fáciles de leer para los usuarios. No hay un nivel alto de completitud en la tarea.",
+        enunciado: "Elegir una serie nueva desde recomendados.",
+        insight: "Íconos y rótulos se leen bien, pero la tarea rara vez se completa del todo.",
         eficiencia: "90%",
         eficacia: "8 s",
     },
     {
         tarea: "Tarea 3",
-        enunciado: "Tienes tiempo usando la app, acabas de terminar de leer una serie, pero te gustaría comenzar una nueva de género acción y aventura.",
-        insight: "Todos los usuarios tuvieron problemas para encontrar la sesión de género. Se sugiere cambiar el ícono de menú de forma hamburguesa.",
+        enunciado: "Empezar una serie nueva de acción y aventura.",
+        insight: "Nadie encontró la sección de género: el ícono hamburguesa no la comunica.",
         eficiencia: "60%",
         eficacia: "32 s",
     },
 ];
 
 const aprendizajes = [
-    "El modelo de negocio era el problema, no el contenido: el 74% no quiere pagar y el 65% tampoco acepta anuncios, así que la salida es un esquema mixto.",
-    "La arquitectura propuesta se entiende: 93% de éxito y 86% de efectividad en el tree testing con solo un cambio pequeño respecto del sitio original.",
-    "Los wireframes de 11 pantallas permitieron validar los flujos de pago y de recomendación antes de invertir en alta fidelidad.",
-    "El ícono de menú hamburguesa no comunica «género». El testeo remoto lo confirma con 60% de eficiencia: el problema es de etiquetado, no de estructura.",
-    "El sistema de diseño (color, grillas de 4 columnas, componentes) quedó documentado para escalar el rediseño sin perder consistencia.",
+    {
+        titulo: "El modelo de negocio era el problema, no el contenido",
+        detalle: "74% no quiere pagar y 65% tampoco acepta anuncios: la salida es un esquema mixto.",
+    },
+    {
+        titulo: "La arquitectura se entiende",
+        detalle: "93% de éxito y 86% de efectividad con un cambio mínimo respecto del sitio original.",
+    },
+    {
+        titulo: "Los wireframes validan antes de invertir",
+        detalle: "11 pantallas bastaron para probar los flujos de pago y de recomendación.",
+    },
+    {
+        titulo: "El ícono no comunica «género»",
+        detalle: "60% de eficiencia en testeo remoto: es un problema de etiquetado, no de estructura.",
+    },
+    {
+        titulo: "El sistema de diseño quedó documentado",
+        detalle: "Color, grilla de 4 columnas y componentes listos para escalar el rediseño.",
+    },
 ];
 
 // ---------------------------------------------------------------------------
@@ -340,8 +359,8 @@ const ToomicsApp = () => {
             <div className="bg-gradient-to-tr from-[#456173] to-[#45617300] py-[60px] sm:py-[126px] mt-24 px-2">
                 <section className="container mx-auto">
                     <div className="grid grid-cols-1">
-                        <p className="font-Inter text-letrablanca text-lg mb-4"><span className="font-bold">¿Qué es Toomics?</span> Toomics es una aplicación móvil dedicada a la lectura legal de webcomis, estilos webtoons.</p>
-                        <p className="font-Inter text-letrablanca text-lg mb-4"><span className="font-bold">El porqué, hipótesis.</span> Aunque las historias son agradables de leer en móviles, muchos usuarios no completan las lecturas por la suscripción paga. Se propone un nuevo modelo de negocio rentable para ambos. La usabilidad es complicada: los filtros de género son confusos, los accesos directos del home no llevan a descripciones generales y el apartado “leído recientemente” muestra mensajes sin valor cuando está vacío.</p>
+                        <p className="font-Inter text-letrablanca text-lg mb-4"><span className="font-bold">¿Qué es Toomics?</span> App móvil de lectura legal de webcomics en formato webtoon.</p>
+                        <p className="font-Inter text-letrablanca text-lg mb-4"><span className="font-bold">Hipótesis.</span> El freno no es el contenido, es el modelo: muchos lectores se enganchan y abandonan al chocar con la suscripción. La usabilidad agrava la fuga: filtros de género confusos, atajos del home que no llevan a la ficha de la serie y un «leído recientemente» vacío que no dice nada.</p>
                         <a href="https://www.figma.com/proto/VO492H49PX5O9rGkzMGg4q/CoderHouse-Desaf%C3%ADos-UX-UI-Avanzado?page-id=275%3A98&node-id=387-235&viewport=263%2C-1%2C0.14&scaling=scale-down&starting-point-node-id=387%3A279&hotspot-hints=0&t=HCeXRt84R6oYDmWr-1" target="_blank" rel="noopener noreferrer">
                             <button className="h-[38px] w-[114px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px]">Ver prototipo</button>
                         </a>
@@ -374,7 +393,7 @@ const ToomicsApp = () => {
             {/* Proceso de diseño: Problema → Investigación → Soluciones → Resultados */}
             <div className="container mx-auto px-2 mt-24">
                 <h2 className="font-Oswald font-medium text-white text-[34px] sm:text-[42px]">El proceso de diseño</h2>
-                <p className="font-Inter text-letrablanca text-lg mt-4">Cuatro fases sobre los elementos UX de James Garrett. Estrategia y Alcance se convierten en investigación; Estructura y Superficie, en soluciones de diseño. Cada fase explica qué se hizo, por qué se tomó esa decisión y qué se aprendió.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-4">Cuatro fases sobre los elementos UX de James Garrett: Estrategia y Alcance se vuelven investigación; Estructura y Superficie, soluciones de diseño. Cada fase resume qué se hizo, por qué y qué se aprendió.</p>
                 <p className="font-Inter text-letrablanca text-lg italic flex gap-3 mt-6">
                     <span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 bg-naranjo" />
                     <span>El reto: mejorar la experiencia de lectura de webtoons en móvil y proponer un modelo de negocio sostenible para la app y para los lectores, sin perder la identidad de la marca.</span>
@@ -393,29 +412,29 @@ const ToomicsApp = () => {
                 numero="1"
                 titulo="El problema"
                 resumen="Los lectores llegan, se enganchan y chocan con el muro de pago. La usabilidad agrava la fricción, pero el modelo de negocio es la causa raíz del abandono."
-                seHizo="Definición del problema a partir del producto publicado y de una revisión heurística inicial: filtros de género confusos, accesos directos del home que no llevan a descripciones generales y un estado vacío de «leído recientemente» sin valor para el usuario."
-                porQue="Antes de investigar había que nombrar el problema con precisión. Sin un enunciado claro, cualquier cambio de interfaz se reduce a una preferencia estética y no se puede medir."
-                seAprendio="El problema no era la falta de contenido: era el acceso. Los usuarios se enganchan con una historia y la abandonan cuando aparece la suscripción, justo en el momento de mayor intención."
+                seHizo="Revisión heurística del producto publicado: filtros de género confusos, atajos del home sin ficha de serie y un estado vacío de «leído recientemente» sin valor."
+                porQue="Sin un problema enunciado con precisión, cualquier cambio de interfaz se reduce a preferencia estética y no se puede medir."
+                seAprendio="El problema no era la falta de contenido, era el acceso: el abandono ocurre justo en el momento de mayor intención."
             >
                 <Subtitulo>La hipótesis</Subtitulo>
                 <blockquote className="font-Inter text-letrablanca text-lg leading-relaxed flex gap-3 mt-5">
                     <span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 bg-azulbrillante" />
-                    <span>Si rediseñamos la arquitectura de navegación y ofrecemos un modelo de acceso más flexible, los lectores completarán más series y recomendarán la app. Sabremos que funcionó cuando aumente la lectura de capítulos completos y la disposición a pagar.</span>
+                    <span>Si rediseñamos la navegación y ofrecemos un acceso más flexible, los lectores completarán más series y recomendarán la app. <strong className="text-white font-bold">Éxito =</strong> más capítulos completos y mayor disposición a pagar.</span>
                 </blockquote>
 
                 <Subtitulo>Los tres focos del rediseño</Subtitulo>
                 <div className="grid gap-5 grid-cols-1 sm:grid-cols-3 mt-5">
                     <div className="border border-colorborder p-6">
                         <h4 className="font-Oswald font-bold text-naranjo text-[18px] uppercase">Modelo de negocio</h4>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">La suscripción paga frena la lectura. Hay que encontrar un equilibrio entre ingresos y acceso.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">La suscripción paga frena la lectura: hay que equilibrar ingresos y acceso.</p>
                     </div>
                     <div className="border border-colorborder p-6">
                         <h4 className="font-Oswald font-bold text-naranjo text-[18px] uppercase">Arquitectura</h4>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Los filtros de género y los accesos del home no responden a lo que el lector espera encontrar.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Los filtros de género y los atajos del home no responden a lo que el lector espera.</p>
                     </div>
                     <div className="border border-colorborder p-6">
                         <h4 className="font-Oswald font-bold text-naranjo text-[18px] uppercase">Continuidad</h4>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Al salir de un capítulo no se vuelve al mismo punto de la historia y se pierde el hilo de lectura.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Al salir de un capítulo se pierde el punto exacto de la historia.</p>
                     </div>
                 </div>
             </Fase>
@@ -424,9 +443,9 @@ const ToomicsApp = () => {
                 numero="2"
                 titulo="Investigación"
                 resumen="Cuatro entrevistas, 23 encuestas, un journey map y un tree testing con 7 participantes para entender hábitos, barreras y disposición a pagar."
-                seHizo="Entrevistas en profundidad y encuestas para levantar hábitos y disposición a pagar; un journey map para mapear la experiencia de principio a fin; un tree testing de 2 tareas para validar la arquitectura; y una matriz de fiabilidad, viabilidad y deseabilidad para priorizar."
-                porQue="La revisión heurística necesitaba evidencia. Las entrevistas explican el porqué del abandono, las encuestas lo dimensionan y el tree testing mide si la arquitectura se entiende antes de diseñar pantallas."
-                seAprendio="El 74% no quiere pagar la suscripción, pero el 65% tampoco acepta anuncios. La decisión no es elegir entre pago o publicidad, sino combinar capítulos gratuitos con una suscripción de beneficios claros."
+                seHizo="4 entrevistas, 23 encuestas, journey map, tree testing de 2 tareas y matriz de fiabilidad, viabilidad y deseabilidad para priorizar."
+                porQue="La revisión heurística necesitaba evidencia: las entrevistas explican el abandono, las encuestas lo dimensionan y el tree testing mide si la arquitectura se entiende."
+                seAprendio="74% no quiere pagar y 65% tampoco acepta anuncios: la decisión no es elegir entre pago o publicidad, sino combinarlos."
             >
                 <Subtitulo>Entrevistas: 4 participantes</Subtitulo>
                 <div className="grid gap-5 grid-cols-1 lg:grid-cols-2 mt-5">
@@ -477,17 +496,17 @@ const ToomicsApp = () => {
                         </ul>
                     </div>
                 </div>
-                <p className="font-Inter text-letrablanca text-lg mt-5">La mayoría de los encuestados, además de leer, ve series: el entretenimiento compite directamente con la lectura dentro del mismo dispositivo.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-5">Además de leer, la mayoría ve series: el entretenimiento compite con la lectura en el mismo dispositivo.</p>
 
                 <Subtitulo>El porqué: pagar o ver anuncios</Subtitulo>
                 <div className="grid gap-5 grid-cols-1 sm:grid-cols-3 mt-5">
                     <div className="border border-colorborder p-6">
                         <p className="font-Oswald font-bold text-naranjo text-[44px] sm:text-[52px] leading-none">74%</p>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">No prefieren pagar una suscripción. Los motivos: problemas económicos y no pagarían por algo que no usan con mucha frecuencia.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">No quieren pagar suscripción: motivos económicos y bajo uso de la app.</p>
                     </div>
                     <div className="border border-colorborder p-6">
                         <p className="font-Oswald font-bold text-naranjo text-[44px] sm:text-[52px] leading-none">65%</p>
-                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Si la aplicación fuera gratuita, no les gustaría ver anuncios. El rechazo a la publicidad es tan alto como el rechazo al pago.</p>
+                        <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Tampoco aceptan anuncios en la versión gratis: el rechazo a la publicidad iguala al del pago.</p>
                     </div>
                     <div className="border border-colorborder p-6">
                         <h4 className="font-Oswald font-bold text-azulbrillante text-[18px] uppercase">Géneros favoritos</h4>
@@ -512,10 +531,15 @@ const ToomicsApp = () => {
                         </div>
                         <div>
                             <h4 className="font-Oswald font-bold text-azulbrillante text-[18px] uppercase">Objetivo y expectativas de éxito</h4>
-                            <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Registrarse, buscar la serie o género que más le guste, leer alguna de las series sugeridas por la aplicación y compartir con sus amigos.</p>
+                            <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Registrarse, encontrar su género, leer una serie sugerida y compartirla con amigos.</p>
                         </div>
                     </div>
-                    <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-6 items-start">
+                    <figure className="mt-6 py-[20px] px-2">
+                        <div className="overflow-x-auto">
+                            <img className="m-auto w-full min-w-[900px] max-w-[1100px] h-auto" src="/asset/img/journeymaptoomics.png" alt="Journey map de Toomics con 13 pasos numerados en tres bandas de emoción: positiva (1, 2, 3, 6, 8 y 9), neutra (4, 5 y 11) y negativa (7, 10, 12 y 13)" width="1512" height="351" loading="lazy" decoding="async" />
+                        </div>
+                    </figure>
+                    <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-5 items-start">
                         {journeyEtapas.map((etapa) => (
                             <div key={etapa.etapa} className="border border-colorborder p-5">
                                 <div className="flex items-center gap-2">
@@ -523,15 +547,18 @@ const ToomicsApp = () => {
                                     <p className="font-Inter text-letrablanca text-xs uppercase">{etapa.emocion}</p>
                                 </div>
                                 <h5 className="font-Oswald font-bold text-white text-[18px] mt-1">{etapa.etapa}</h5>
-                                <ol className="mt-3 space-y-1 list-decimal list-inside">
-                                    {etapa.pasos.map((paso) => (
-                                        <li key={paso} className="font-Inter text-letrablanca text-[15px] leading-relaxed">{paso}</li>
+                                <ol className="mt-3 space-y-1">
+                                    {etapa.pasos.map((paso, posicion) => (
+                                        <li key={paso} className="flex gap-2 font-Inter text-letrablanca text-[15px] leading-relaxed">
+                                            <span aria-hidden="true" className="w-3 shrink-0 font-Oswald font-bold text-azulbrillante text-[13px] leading-[22px]">{etapa.inicio + posicion}</span>
+                                            <span>{paso}</span>
+                                        </li>
                                     ))}
                                 </ol>
                             </div>
                         ))}
                     </div>
-                    <p className="font-Inter text-letrablanca text-sm mt-4">Emoción por etapa: <span className="text-azulbrillante">positiva</span>, <span className="text-linkoff">neutra</span> y <span className="text-naranjo">negativa</span>. Los momentos de lectura y de pago concentran la frustración.</p>
+                    <p className="font-Inter text-letrablanca text-sm mt-4">Emoción por etapa: <span className="text-azulbrillante">positiva</span>, <span className="text-linkoff">neutra</span> y <span className="text-naranjo">negativa</span>. La lectura y el pago concentran la frustración.</p>
                 </div>
                 <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 mt-5">
                     {oportunidadesJourney.map((oportunidad) => (
@@ -564,7 +591,7 @@ const ToomicsApp = () => {
                 </div>
 
                 <Subtitulo>Nueva arquitectura</Subtitulo>
-                <p className="font-Inter text-letrablanca text-lg mt-4">En vista de los buenos resultados del tree testing, solo se realizó un pequeño cambio de arquitectura a partir de los datos levantados en las entrevistas.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-4">El tree testing funcionó: solo se ajusta lo que las entrevistas señalaron como confuso.</p>
                 <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-5 items-start">
                     {arquitectura.map((rama) => (
                         <div key={rama.nodo} className="border border-colorborder p-5">
@@ -582,7 +609,7 @@ const ToomicsApp = () => {
                         </div>
                     ))}
                 </div>
-                <p className="font-Inter text-letrablanca text-lg mt-5">En las sesiones de «Mis favoritos» y «Leído recientemente» se propone eliminar las grillas de «Los preferidos» y «Recomendados», porque son un factor de confusión: el usuario espera encontrar ahí lo que ya guardó, no una selección editorial.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-5">Se eliminan «Los preferidos» y «Recomendados» de esas secciones: <strong className="text-white">el usuario espera encontrar lo que guardó, no una selección editorial</strong>.</p>
 
                 <Subtitulo>Matriz de fiabilidad, viabilidad y deseabilidad</Subtitulo>
                 <div className="grid gap-5 grid-cols-1 lg:grid-cols-3 mt-5 items-start">
@@ -604,9 +631,9 @@ const ToomicsApp = () => {
                 numero="3"
                 titulo="Soluciones de diseño"
                 resumen="Dos task flows, 11 wireframes, el círculo de oro y un sistema de diseño documentado: color, grillas y componentes."
-                seHizo="Definición de los task flows de pago y de recomendación, wireframes de baja fidelidad para las 11 pantallas de ambos flujos, el círculo de oro de la marca, los tres principios de diseño y el sistema visual (paleta, grilla de 4 columnas y componentes)."
-                porQue="Los wireframes validan la arquitectura antes de invertir en alta fidelidad. El sistema de diseño asegura que cada pantalla futura mantenga la misma lógica visual y no haya que rediseñar los componentes cada vez."
-                seAprendio="El lenguaje visual importa tanto como la arquitectura: si el usuario no reconoce el punto de entrada de «género», el flujo no existe aunque la pantalla esté bien resuelta."
+                seHizo="Task flows de pago y recomendación, 11 wireframes de baja fidelidad, círculo de oro, 3 principios de diseño y el sistema visual (paleta, grilla y componentes)."
+                porQue="Los wireframes validan la arquitectura antes de invertir en alta fidelidad; el sistema de diseño evita rediseñar componentes en cada pantalla."
+                seAprendio="El lenguaje visual pesa tanto como la arquitectura: si el usuario no reconoce el punto de entrada de «género», el flujo no existe."
             >
                 <Subtitulo>Task flows: de la intención al pago</Subtitulo>
                 <div className="grid grid-cols-1 gap-5 mt-5">
@@ -635,7 +662,7 @@ const ToomicsApp = () => {
                 <Subtitulo>Wireframes en baja fidelidad</Subtitulo>
                 <figure className="mt-5 bg-gradient-to-tr from-[#456173] to-[#45617300] py-[20px] px-2">
                     <img className="m-auto w-full max-w-[760px] h-auto" src="/asset/img/estructura2.png" alt="Wireframes de baja fidelidad de Toomics: flujo de pago (Home, Género, Filtrar, Serie, Capítulo, Suscripción) y flujo de recomendación (Home, Recomendados, Top 10, Serie, Capítulo)" loading="lazy" decoding="async" />
-                    <figcaption className="font-Inter text-letrablanca text-sm mt-4 px-4 text-center">Tarea 1 (pagar una suscripción): Home, Género, Filtrar, Serie, Capítulo y Suscripción. Tarea 2 (seleccionar una serie recomendada): Home, Recomendados, Top 10, Serie y Capítulo.</figcaption>
+                    <figcaption className="font-Inter text-letrablanca text-sm mt-4 px-4 text-center">Tarea 1 (pago): Home, Género, Filtrar, Serie, Capítulo y Suscripción. Tarea 2 (recomendación): Home, Recomendados, Top 10, Serie y Capítulo.</figcaption>
                 </figure>
 
                 <Subtitulo>Círculo de oro</Subtitulo>
@@ -707,7 +734,7 @@ const ToomicsApp = () => {
                             <p className="font-Inter text-white text-[16px] leading-relaxed mt-4">{insight.insight}</p>
                             <div className="flex gap-10 mt-5">
                                 <p className="font-Inter text-letrablanca text-sm">Eficiencia <span className="font-Oswald font-bold text-azulbrillante text-[32px] leading-none block mt-1">{insight.eficiencia}</span></p>
-                                <p className="font-Inter text-letrablanca text-sm">Eficacia <span className="font-Oswald font-bold text-azulbrillante text-[32px] leading-none block mt-1">{insight.eficacia}</span></p>
+                                <p className="font-Inter text-letrablanca text-sm">Tiempo <span className="font-Oswald font-bold text-azulbrillante text-[32px] leading-none block mt-1">{insight.eficacia}</span></p>
                             </div>
                         </div>
                     ))}
@@ -718,9 +745,9 @@ const ToomicsApp = () => {
                 numero="4"
                 titulo="Resultados"
                 resumen="La arquitectura se entiende (93% de éxito), pero la tarea de encontrar «género» falla: el problema es de etiquetado, no de estructura."
-                seHizo="Consolidación de las dos instancias de validación (tree testing y testeo remoto) y documentación de los hallazgos que quedaron pendientes de implementar en la siguiente iteración."
-                porQue="Un caso de estudio debe mostrar evidencia, no solo pantallas. Los números indican dónde la solución funciona y dónde sigue fallando antes de escalar el rediseño."
-                seAprendio="La estructura resiste: 93% de éxito y 86% de efectividad validan la nueva arquitectura. El punto débil es el acceso: un ícono hamburguesa no comunica «género» y baja la eficiencia al 60%."
+                seHizo="Consolidación del tree testing y del testeo remoto, con los hallazgos pendientes documentados para la siguiente iteración."
+                porQue="Un caso de estudio debe mostrar evidencia, no solo pantallas: los números indican dónde funciona y dónde sigue fallando."
+                seAprendio="La estructura resiste (93% de éxito), pero el acceso falla: un ícono hamburguesa no comunica «género» y baja la eficiencia al 60%."
             >
                 <Subtitulo>Qué dicen los números</Subtitulo>
                 <div className="grid gap-5 grid-cols-2 lg:grid-cols-4 mt-5">
@@ -729,12 +756,12 @@ const ToomicsApp = () => {
                     <Dato valor="55 s" etiqueta="Tiempo medio por tarea" />
                     <Dato valor="95%" etiqueta="Eficiencia del flujo de pago en testeo remoto" />
                 </div>
-                <p className="font-Inter text-letrablanca text-lg mt-5">El flujo de pago y el de recomendación son claros para los usuarios. La búsqueda por género es el único punto que requiere una corrección de etiquetado antes de la siguiente iteración.</p>
+                <p className="font-Inter text-letrablanca text-lg mt-5">Pago y recomendación se entienden. La búsqueda por género exige una corrección de etiquetado antes de la próxima iteración.</p>
 
                 <Subtitulo>Aprendizajes</Subtitulo>
                 <ul className="space-y-4 mt-5">
                     {aprendizajes.map((aprendizaje) => (
-                        <Vineta key={aprendizaje} color="azul">{aprendizaje}</Vineta>
+                        <Vineta key={aprendizaje.titulo} color="azul"><strong className="text-white font-bold">{aprendizaje.titulo}:</strong> {aprendizaje.detalle}</Vineta>
                     ))}
                 </ul>
 
@@ -756,7 +783,7 @@ const ToomicsApp = () => {
 
                 <Subtitulo>Prototipo navegable</Subtitulo>
                 <div className="border border-colorborder p-6 mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-                    <p className="font-Inter text-letrablanca text-[16px] leading-relaxed max-w-[640px]">Recorre en Figma los flujos de pago y de recomendación, con las 11 pantallas y los cambios de arquitectura documentados en este caso de estudio.</p>
+                    <p className="font-Inter text-letrablanca text-[16px] leading-relaxed max-w-[640px]">Recorre en Figma los flujos de pago y recomendación: 11 pantallas y los cambios de arquitectura de este caso.</p>
                     <a href="https://www.figma.com/proto/VO492H49PX5O9rGkzMGg4q/CoderHouse-Desaf%C3%ADos-UX-UI-Avanzado?page-id=275%3A98&node-id=387-235&viewport=263%2C-1%2C0.14&scaling=scale-down&starting-point-node-id=387%3A279&hotspot-hints=0&t=HCeXRt84R6oYDmWr-1" target="_blank" rel="noopener noreferrer">
                         <button className="h-[54px] w-[200px] bg-azulbrillante font-bold font-Inter text-black text-[18px]">Ver prototipo</button>
                     </a>
