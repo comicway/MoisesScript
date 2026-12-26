@@ -20,6 +20,7 @@
 
   --font-Oswald: var(--font-oswald), sans-serif;
   --font-Inter: var(--font-inter), sans-serif;
+  --font-Bebas: var(--font-bebas), sans-serif;
 
   --text-titulopagina: 28px;
   --text-h1pagina: 111px;
@@ -27,5 +28,16 @@
 
 body {
     background-color: var(--color-fondoweb);
+}
+
+/* Desplazamiento suave al navegar por anclas internas */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 

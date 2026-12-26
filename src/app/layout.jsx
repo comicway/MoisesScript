@@ -1,4 +1,4 @@
-import { Oswald, Inter } from "next/font/google";
+import { Oswald, Inter, Bebas_Neue } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -15,6 +15,13 @@ const oswald = Oswald({
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -76,7 +83,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="es"
-      className={`${oswald.variable} ${inter.variable} h-full antialiased`}
+      className={`${oswald.variable} ${inter.variable} ${bebasNeue.variable} h-full antialiased`}
     >
       <head>
         {/* JSON-LD: GEO Schema Graph */}

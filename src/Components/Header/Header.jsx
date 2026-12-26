@@ -21,7 +21,9 @@ const HeaderScript = () => {
         ? 'home y cv'
         : pathname.startsWith('/diseno-ux-ui')
             ? 'diseño ux/ui'
-            : pathname.split('/').pop();
+            : pathname === '/designsystem' || pathname.startsWith('/designsystem/')
+                ? 'design system'
+                : pathname.split('/').pop();
 
     // En las landings de servicio el header se reduce a logo + título:
     // se oculta el menú hamburguesa y se cierra el menú si venía abierto de otra página.
