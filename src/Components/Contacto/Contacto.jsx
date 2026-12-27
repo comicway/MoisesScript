@@ -90,7 +90,7 @@ const Contacto = () => {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="h-[38px] max-w-2xl w-full mt-[21px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px] disabled:opacity-50" // Add disabled style
+                                className="h-[38px] max-w-2xl w-full mt-[21px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px] cursor-pointer transition-colors duration-200 ease-in-out hover:border-naranjo-hover hover:text-naranjo-hover active:border-naranjo active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante disabled:opacity-50" // Add disabled style
                             >
                                 {isSubmitting ? 'Enviando...' : 'Enviar'}
                             </button>

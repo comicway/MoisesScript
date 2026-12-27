@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 Allow: /proyectos/
 Disallow: /articulointerno
 Disallow: /proyectointerno
@@ -10,6 +11,7 @@ Disallow: /proyectointerno
 User-agent: GPTBot
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 Disallow: /articulointerno
 Disallow: /proyectointerno
 
@@ -17,31 +19,37 @@ Disallow: /proyectointerno
 User-agent: ClaudeBot
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- PerplexityBot ---
 User-agent: PerplexityBot
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- Google Extended (Gemini / AI Overviews) ---
 User-agent: Google-Extended
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- Cohere AI ---
 User-agent: cohere-ai
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- Meta AI ---
 User-agent: FacebookBot
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- Applebot (Siri / Apple Intelligence) ---
 User-agent: Applebot
 Allow: /
 Allow: /blog/
+Allow: /designsystem/
 
 # --- Sitemap ---
 Sitemap: https://www.moises-script.cl/sitemap.xml

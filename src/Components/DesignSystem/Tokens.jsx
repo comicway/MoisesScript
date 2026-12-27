@@ -1,5 +1,5 @@
 // Sección "Tokens" del sistema SIX-Script.
-// Los datos provienen de las Variables Locales del documento de FigCraft
+// Los datos provienen de las Variables Locales del documento de Figma
 // (ver datosTokens.js) y se agrupan por secciones y grupos de tokens.
 
 import { SECCIONES_TOKENS, TOTAL_TOKENS } from "./datosTokens";

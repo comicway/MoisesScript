@@ -294,7 +294,7 @@ export default function Espaciado() {
                 </p>
 
                 {/* Escalado libre, pero representativo */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[87px]">
+                <h2 id="escalado-libre" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[87px]">
                     {TITULO_ESCALADO}
                 </h2>
 
@@ -309,7 +309,7 @@ export default function Espaciado() {
                 </div>
 
                 {/* Uso en componentes */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[84px]">
+                <h2 id="uso-en-componentes" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[84px]">
                     {TITULO_USEDEN}
                 </h2>
 
@@ -331,7 +331,7 @@ export default function Espaciado() {
                 </div>
 
                 {/* Uso no permitido */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[125px]">
+                <h2 id="usos-no-permitidos-espaciado" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[125px]">
                     {TITULO_NOUSE}
                 </h2>
 

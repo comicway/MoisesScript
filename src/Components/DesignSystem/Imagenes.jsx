@@ -1,5 +1,5 @@
 // Sección "Imágenes" del sistema SIX-Script.
-// Contenido extraído del nodo de FigCraft 3696 (página "Imagenes", frame 3708).
+// Contenido extraído del nodo de Figma 3696 (página "Imagenes", frame 3708).
 
 // Textos del hero.
 const INTRO_HERO =
@@ -46,7 +46,7 @@ const FILAS_FILTROS = [
 const TEXTO_NO_PROPORCION = "Alterar las proporciones y dimensiones de la imagen.";
 const TEXTO_NO_FILTROS = "No está permitido cambiar los valores de los filtros.";
 
-// Icono x de "Usos no permitidos" (vector 3820/3819 de FigCraft).
+// Icono x de "Usos no permitidos" (vector 3820/3819 de Figma).
 function IconoX({ className = "" }) {
     return (
         <span className={`flex h-[57.33px] w-[57.33px] shrink-0 items-center justify-center ${className}`}>
@@ -62,12 +62,12 @@ function IconoX({ className = "" }) {
 }
 
 // Tabla de datos con línea vertical central y líneas horizontales por fila.
-// En escritorio replica las posiciones exactas de FigCraft; en pantallas
+// En escritorio replica las posiciones exactas de Figma; en pantallas
 // menores usa una versión fluida equivalente.
 function TablaDatos({ filas, tipo }) {
     const esBlogs = tipo === "blogs";
 
-    // Posiciones exactas (px) tomadas del frame 3708 de FigCraft.
+    // Posiciones exactas (px) tomadas del frame 3708 de Figma.
     const contenidoEscritorio = esBlogs
         ? {
               alto: 455,
@@ -94,7 +94,7 @@ function TablaDatos({ filas, tipo }) {
 
     return (
         <>
-            {/* Escritorio: posiciones exactas de FigCraft */}
+            {/* Escritorio: posiciones exactas de Figma */}
             <div
                 className={`relative hidden w-[555px] min-[1200px]:ml-[235px] min-[1200px]:block ${
                     esBlogs ? "min-[1200px]:mt-[76px]" : "min-[1200px]:mt-[81px]"
@@ -187,7 +187,7 @@ export default function Imagenes() {
                 </p>
 
                 {/* Sección "Para blogs" */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[84px]">
+                <h2 id="para-blogs" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[84px]">
                     {TITULO_PARA_BLOGS}
                 </h2>
 
@@ -198,7 +198,7 @@ export default function Imagenes() {
                 <TablaDatos filas={FILAS_BLOGS} tipo="blogs" />
 
                 {/* Sección "Para proyectos" */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[36px]">
+                <h2 id="para-proyectos" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[36px]">
                     {TITULO_PARA_PROYECTOS}
                 </h2>
 
@@ -207,7 +207,7 @@ export default function Imagenes() {
                 </p>
 
                 {/* Sección "Personalización" */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[55px]">
+                <h2 id="personalizacion" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[55px]">
                     {TITULO_PERSONALIZACION}
                 </h2>
 
@@ -218,7 +218,7 @@ export default function Imagenes() {
                 <TablaDatos filas={FILAS_FILTROS} tipo="filtros" />
 
                 {/* Sección "Bordes redondeados, geometría" */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[63px]">
+                <h2 id="bordes-redondeados" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[63px]">
                     {TITULO_BORDES_REDONDOS}
                 </h2>
 
@@ -227,7 +227,7 @@ export default function Imagenes() {
                 </p>
 
                 {/* Sección "Usos no permitidos" */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[123px]">
+                <h2 id="usos-no-permitidos-imagenes" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca min-[1200px]:-ml-[4px] min-[1200px]:mt-[123px]">
                     {TITULO_USOS_NO}
                 </h2>
 

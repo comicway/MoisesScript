@@ -322,7 +322,7 @@ export default function Colores() {
                 </p>
 
                 {/* Comunicación de la paleta */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
+                <h2 id="comunicacion-paleta" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
                     Comunicación de la paleta
                 </h2>
 
@@ -350,7 +350,7 @@ export default function Colores() {
                                 {grupo.etiqueta}
                             </span>
 
-                            <div className="flex flex-wrap gap-[14px]">
+                            <div className="flex flex-wrap gap-[14px] lg:pl-[30px]">
                                 {grupo.colores.map((muestra) => (
                                     <span
                                         key={muestra.nombre}
@@ -371,7 +371,7 @@ export default function Colores() {
                 </div>
 
                 {/* Equilibrio y jerarquía de color */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
+                <h2 id="equilibrio-jerarquia" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
                     Equilibrio y jerarquía de color
                 </h2>
 
@@ -417,7 +417,7 @@ export default function Colores() {
                 </div>
 
                 {/* Paletas de color */}
-                <h2 className="mt-12 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[48px]">
+                <h2 id="paletas-color" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-12 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[48px]">
                     Paletas de color
                 </h2>
 
@@ -495,7 +495,7 @@ export default function Colores() {
                 </div>
 
                 {/* Roles de color */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[76px]">
+                <h2 id="roles-color" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[76px]">
                     Roles de color
                 </h2>
 
@@ -516,7 +516,7 @@ export default function Colores() {
                 </div>
 
                 {/* Estados de interacción */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[78px]">
+                <h2 id="estados-interaccion" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[78px]">
                     Estados de interacción
                 </h2>
 
@@ -540,7 +540,7 @@ export default function Colores() {
                 </div>
 
                 {/* Usos no permitidos */}
-                <h2 className="mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[84px]">
+                <h2 id="usos-no-permitidos-color" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[84px]">
                     Usos no permitidos
                 </h2>
 

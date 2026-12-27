@@ -124,33 +124,38 @@ function IconoX({ className = "" }) {
 export default function Tipografia() {
     return (
         <div className="relative overflow-hidden">
-            {/* Gradiente del hero */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[364px] bg-[linear-gradient(86.5deg,rgba(69,97,115,0.58)_0%,rgba(69,97,115,0.08)_100%)]"
-            />
+            {/* Portada: el gradiente se ajusta al alto real del texto introductorio */}
+            <div className="relative">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(86.5deg,rgba(69,97,115,0.58)_0%,rgba(69,97,115,0.08)_100%)]"
+                />
 
-            <section className="relative px-6 pb-24 pt-12 sm:px-10 lg:pb-[100px] lg:pl-[38px] lg:pr-[39px] lg:pt-[51px]">
-                <h1 className="font-Oswald text-[clamp(48px,6.9vw,94px)] font-medium leading-[1.157] text-naranjo">
-                    Tipografías
-                </h1>
+                <section className="relative px-6 pb-2 pt-12 sm:px-10 lg:pl-[38px] lg:pr-[39px] lg:pt-[51px]">
+                    <h1 className="font-Oswald text-[clamp(48px,6.9vw,94px)] font-medium leading-[1.157] text-naranjo">
+                        Tipografías
+                    </h1>
 
-                <p className="mt-1 font-Oswald text-[clamp(28px,3.44vw,47px)] font-medium leading-[1.157] tracking-[-0.025em] text-letrablanca">
-                    Las letras también comunican
-                </p>
+                    <p className="mt-1 font-Oswald text-[clamp(28px,3.44vw,47px)] font-medium leading-[1.157] tracking-[-0.025em] text-letrablanca">
+                        Las letras también comunican
+                    </p>
 
-                <div className="mt-2 h-px w-full max-w-[999px] bg-azulbrillante" />
+                    <div className="mt-2 h-px w-full max-w-[999px] bg-azulbrillante" />
 
-                <p className="mt-5 max-w-[1001px] font-Inter text-[19px] font-normal leading-[1.6] text-white">
-                    En esta sesión hablaremos de la tipografía usada en el sistema de diseño: la
-                    familia, su escalado y su interlineado. Pero es importante destacar que la
-                    tipografía forma parte del alma del diseño; tener la letra correcta que exprese
-                    la identidad de la marca no solo comunica, sino que también genera confianza y
-                    profesionalismo.
-                </p>
+                    <p className="mt-5 max-w-[1001px] font-Inter text-[19px] font-normal leading-[1.6] text-white">
+                        En esta sesión hablaremos de la tipografía usada en el sistema de diseño:
+                        la familia, su escalado y su interlineado. Pero es importante destacar que
+                        la tipografía forma parte del alma del diseño; tener la letra correcta que
+                        exprese la identidad de la marca no solo comunica, sino que también genera
+                        confianza y profesionalismo.
+                    </p>
+                </section>
+            </div>
+
+            <section className="relative px-6 pb-24 sm:px-10 lg:pb-[100px] lg:pl-[38px] lg:pr-[39px]">
 
                 {/* Familias tipográficas */}
-                <h2 className="mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
+                <h2 id="familias-tipograficas" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
                     Las familias tipográficas
                 </h2>
 
@@ -204,7 +209,7 @@ export default function Tipografia() {
                 ))}
 
                 {/* Escala tipográfica */}
-                <h2 className="mt-12 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[57px]">
+                <h2 id="typo-scale" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-12 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[57px]">
                     Typo Scale
                 </h2>
 
@@ -258,7 +263,7 @@ export default function Tipografia() {
                 </div>
 
                 {/* Roles tipográficos */}
-                <h2 className="mt-10 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[34px]">
+                <h2 id="style-roles" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-10 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[34px]">
                     Style roles
                 </h2>
 
@@ -297,7 +302,7 @@ export default function Tipografia() {
                 </div>
 
                 {/* Corrección de monoespaciados numéricos */}
-                <h2 className="mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
+                <h2 id="monoespaciados" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
                     Corrección de monoespaciados numéricos
                 </h2>
 
@@ -337,7 +342,7 @@ export default function Tipografia() {
                 </div>
 
                 {/* Usos de títulos */}
-                <h2 className="mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
+                <h2 id="usos-de-titulos" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[94px]">
                     Usos de títulos
                 </h2>
 
@@ -348,7 +353,7 @@ export default function Tipografia() {
                 </p>
 
                 {/* Usos no permitidos */}
-                <h2 className="mt-14 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
+                <h2 id="usos-no-permitidos-tipografia" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-14 max-w-[1001px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca lg:mt-[80px]">
                     Usos no permitidos
                 </h2>
 

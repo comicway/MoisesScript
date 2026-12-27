@@ -19,7 +19,7 @@ const FooterScript = () => {
                             <p className="text-white font-medium font-Inter text-[16px]">¡No dudes en ponerte en contacto conmigo o simplemente saludarme!</p>
                         </div>
                         <a href="https://wa.me/56977658072">
-                            <button className="w-[159px] h-[54px] bg-azulbrillante font-bold font-Inter text-[18px] mt-[26px]">Escríbeme</button>
+                            <button className="w-[159px] h-[54px] bg-azulbrillante font-bold font-Inter text-[18px] text-fondoweb mt-[26px] cursor-pointer transition-colors duration-200 ease-in-out hover:bg-naranjo-hover active:bg-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulbrillante">Escríbeme</button>
                         </a>
                     </div>
                 </div>

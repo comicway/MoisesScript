@@ -57,8 +57,26 @@ const HeaderScript = () => {
                     // Móvil: el título ocupa el lugar del icono de menú (que permanece oculto)
                     <p className='sm:hidden font-Oswald text-letrablanca text-titulopagina uppercase text-right leading-none'>{nombreTitulo}</p>
                 ) : (
-                    <button onClick={toggleMenu} aria-label="Abrir menú">
-                            <img src="/asset/img/lineasmenu.svg" alt="lineas menu" className='m-auto'width="30" height="30" />
+                    <button
+                        type="button"
+                        onClick={toggleMenu}
+                        aria-label="Abrir menú"
+                        aria-expanded={displayMenu}
+                        className={`group cursor-pointer rounded-md text-azulbrillante transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:text-azulbrillante focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante ${displayMenu ? 'text-naranjo' : ''}`}
+                    >
+                        <svg
+                            width="30"
+                            height="30"
+                            viewBox="0 0 18 13"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="m-auto"
+                            aria-hidden="true"
+                        >
+                            <rect x="7.2002" width="10.8" height="3" fill="currentColor" />
+                            <rect x="2.87988" y="5" width="15.12" height="3" fill="currentColor" />
+                            <rect y="10" width="18" height="3" fill="currentColor" />
+                        </svg>
                     </button>
                 )}
             </div>

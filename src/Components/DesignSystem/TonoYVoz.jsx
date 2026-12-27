@@ -112,7 +112,7 @@ export default function TonoYVoz() {
                 </p>
 
                 {/* Matriz de Voz */}
-                <h2 className="mt-16 font-Oswald text-[clamp(40px,5.2vw,71px)] font-medium uppercase leading-[1.05] text-naranjo lg:mt-[77px]">
+                <h2 id="matriz-de-voz" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-16 font-Oswald text-[clamp(40px,5.2vw,71px)] font-medium uppercase leading-[1.05] text-naranjo lg:mt-[77px]">
                     Matriz de Voz
                 </h2>
 
@@ -124,7 +124,7 @@ export default function TonoYVoz() {
                             {COLUMNAS_MATRIZ.map((columna) => (
                                 <div
                                     key={columna}
-                                    className="flex h-[91px] items-center justify-center border border-azulbrillante bg-[linear-gradient(45deg,#456173_1.4%,rgba(69,97,115,0.47)_100%)] px-3 text-center font-Inter text-[20px] font-bold leading-[1.53] text-letrablanca"
+                                    className="flex h-[91px] items-center justify-center border-b-2 border-azulbrillante bg-[linear-gradient(45deg,#456173_1.4%,rgba(69,97,115,0.47)_100%)] px-3 text-center font-Inter text-[20px] font-bold leading-[1.53] text-letrablanca"
                                 >
                                     {columna}
                                 </div>
@@ -138,7 +138,7 @@ export default function TonoYVoz() {
                                     key={fila.etiqueta}
                                     className="grid grid-cols-[214px_repeat(3,minmax(0,1fr))] gap-x-[12px]"
                                 >
-                                    <div className="flex min-h-[96px] items-center justify-center border border-azulbrillante bg-[linear-gradient(45deg,#456173_1.4%,rgba(69,97,115,0.47)_100%)] px-3 text-center font-Inter text-[20px] font-bold leading-[1.53] text-letrablanca">
+                                    <div className="flex min-h-[96px] items-center justify-center border-b-2 border-azulbrillante bg-[linear-gradient(45deg,#456173_1.4%,rgba(69,97,115,0.47)_100%)] px-3 text-center font-Inter text-[20px] font-bold leading-[1.53] text-letrablanca">
                                         {fila.etiqueta}
                                     </div>
 
@@ -169,7 +169,7 @@ export default function TonoYVoz() {
                 </div>
 
                 {/* Journey de Tono */}
-                <h2 className="mt-24 font-Oswald text-[clamp(40px,5.2vw,71px)] font-medium uppercase leading-[1.05] text-naranjo lg:mt-[96px]">
+                <h2 id="journey-de-tono" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-24 font-Oswald text-[clamp(40px,5.2vw,71px)] font-medium uppercase leading-[1.05] text-naranjo lg:mt-[96px]">
                     Journey de Tono
                 </h2>
 

@@ -314,16 +314,31 @@ const MegaBook = () => {
                     <div className="grid grid-cols-1">
                         <p className="font-Inter text-letrablanca text-lg mb-4">MegaBook es una app en React JS que convierte la intención de leer en hábito diario mediante psicología del comportamiento y gamificación. Se validó con Lean UX antes de diseñar la primera pantalla.</p>
                         <p className="font-Inter text-letrablanca text-lg mb-4">Explora la aplicación en producción, el prototipo navegable o el repositorio en <strong>GitHub</strong>:</p>
-                        <div className="flex flex-col items-start gap-4">
-                            <a href="https://www.megabook.cl/" target="_blank" rel="noopener noreferrer">
-                                <button className="h-[54px] w-[200px] bg-azulbrillante font-bold font-Inter text-black text-[18px]">Ver app en vivo</button>
+                        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <a
+                                href="https://www.megabook.cl/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-[54px] w-[200px] max-w-full cursor-pointer items-center justify-center bg-azulbrillante font-Inter text-[18px] font-bold text-fondoweb transition-colors duration-200 ease-in-out hover:bg-naranjo-hover active:bg-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante"
+                            >
+                                Ver app en vivo
                             </a>
-                            <div className="flex flex-col sm:flex-row gap-3">
-                                <a href="https://github.com/comicway/megabook" target="_blank" rel="noopener noreferrer">
-                                    <button className="h-[38px] w-[150px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px]">Ver en GitHub</button>
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                                <a
+                                    href="https://github.com/comicway/megabook"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex h-[38px] w-[150px] max-w-full cursor-pointer items-center justify-center border-2 border-azulbrillante font-Inter text-[15px] font-bold text-azulbrillante transition-colors duration-200 ease-in-out hover:border-naranjo-hover hover:text-naranjo-hover active:border-naranjo active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante"
+                                >
+                                    Ver en GitHub
                                 </a>
-                                <a href="https://www.figma.com/proto/AySPPkvqW3aVlY9kAmePuA/App-Habitos-Lectura?node-id=252-487&t=JoFhb74fzbsdCtGu-1&scaling=min-zoom&content-scaling=fixed&page-id=190%3A219&starting-point-node-id=252%3A487&hotspot-hints=0" target="_blank" rel="noopener noreferrer">
-                                    <button className="h-[38px] w-[150px] border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px]">Ver prototipo</button>
+                                <a
+                                    href="https://www.figma.com/proto/AySPPkvqW3aVlY9kAmePuA/App-Habitos-Lectura?node-id=252-487&t=JoFhb74fzbsdCtGu-1&scaling=min-zoom&content-scaling=fixed&page-id=190%3A219&starting-point-node-id=252%3A487&hotspot-hints=0"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex h-[38px] w-[150px] max-w-full cursor-pointer items-center justify-center border-2 border-azulbrillante font-Inter text-[15px] font-bold text-azulbrillante transition-colors duration-200 ease-in-out hover:border-naranjo-hover hover:text-naranjo-hover active:border-naranjo active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante"
+                                >
+                                    Ver prototipo
                                 </a>
                             </div>
                         </div>
@@ -366,7 +381,7 @@ const MegaBook = () => {
                 </p>
                 <nav aria-label="Fases del proceso de diseño" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-8">
                     {fasesIndice.map((fase) => (
-                        <a key={fase.numero} href={`#fase-${fase.numero}`} className="border border-colorborder p-4 hover:border-azulbrillante">
+                        <a key={fase.numero} href={`#fase-${fase.numero}`} className="cursor-pointer border border-colorborder p-4 transition-colors duration-200 ease-in-out hover:border-azulbrillante hover:bg-fondobtnmenu active:border-azulbrillante active:bg-fondobtnmenu">
                             <span className="font-Oswald font-bold text-naranjo text-[18px]">{fase.numero}</span>
                             <span className="font-Oswald text-white text-[18px] block">{fase.titulo}</span>
                         </a>
@@ -695,8 +710,13 @@ const MegaBook = () => {
                 <div className="border border-azulbrillante border-b-4 p-6 mt-8 bg-gradient-to-t from-[#45617350] to-[#45617300]">
                     <h4 className="font-Oswald font-bold text-white text-[23px]">Siguiente paso</h4>
                     <p className="font-Inter text-letrablanca text-[16px] leading-relaxed mt-2">Incorporar el Smart Filter y la pantalla de cierre con recompensa al prototipo de alta fidelidad, y repetir el test con foco en la retención semanal.</p>
-                    <a href="https://www.figma.com/proto/AySPPkvqW3aVlY9kAmePuA/App-Habitos-Lectura?node-id=252-487&t=JoFhb74fzbsdCtGu-1&scaling=min-zoom&content-scaling=fixed&page-id=190%3A219&starting-point-node-id=252%3A487&hotspot-hints=0" target="_blank">
-                        <button className="h-[38px] w-[150px] mt-4 border-2 border-azulbrillante font-bold font-Inter text-azulbrillante text-[15px]">Ver prototipo</button>
+                    <a
+                        href="https://www.figma.com/proto/AySPPkvqW3aVlY9kAmePuA/App-Habitos-Lectura?node-id=252-487&t=JoFhb74fzbsdCtGu-1&scaling=min-zoom&content-scaling=fixed&page-id=190%3A219&starting-point-node-id=252%3A487&hotspot-hints=0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex h-[38px] w-[150px] max-w-full cursor-pointer items-center justify-center border-2 border-azulbrillante font-Inter text-[15px] font-bold text-azulbrillante transition-colors duration-200 ease-in-out hover:border-naranjo-hover hover:text-naranjo-hover active:border-naranjo active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante"
+                    >
+                        Ver prototipo
                     </a>
                 </div>
             </Fase>
@@ -711,10 +731,12 @@ const MegaBook = () => {
                             <div className="flex justify-between items-end mt-3">
                                 <span className="text-white font-Oswald text-[18px]">Diseño UX/UI</span>
                                 <div className="flex justify-between">
-                                    <Link href='/proyectos/toomics'>
-                                        <button className="text-azulbrillante font-Inter font-medium text-[20px]">Ver proyecto</button>
+                                    <Link href='/proyectos/toomics' className="group inline-flex cursor-pointer items-center gap-1 text-azulbrillante transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante">
+                                        <span className="font-Inter font-medium text-[20px]">Ver proyecto</span>
+                                        <svg className="h-[20px] w-[20px] shrink-0" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                                            <path fillRule="evenodd" clipRule="evenodd" d="M5.24985 0.75H16.4998C16.6988 0.75 16.8895 0.829018 17.0302 0.96967C17.1708 1.11032 17.2498 1.30109 17.2498 1.5V12.75C17.2498 12.9489 17.1708 13.1397 17.0302 13.2803C16.8895 13.421 16.6988 13.5 16.4998 13.5C16.3009 13.5 16.1102 13.421 15.9695 13.2803C15.8289 13.1397 15.7498 12.9489 15.7498 12.75V3.31L2.02985 17.03C1.88767 17.1625 1.69963 17.2346 1.50532 17.2312C1.31102 17.2277 1.12564 17.149 0.988225 17.0116C0.850812 16.8742 0.7721 16.6888 0.768672 16.4945C0.765243 16.3002 0.837366 16.1122 0.969847 15.97L14.6898 2.25H5.24985C5.05093 2.25 4.86017 2.17098 4.71952 2.03033C4.57886 1.88968 4.49985 1.69891 4.49985 1.5C4.49985 1.30109 4.57886 1.11032 4.71952 0.96967C4.86017 0.829018 5.05093 0.75 5.24985 0.75Z" fill="currentColor" />
+                                        </svg>
                                     </Link>
-                                    <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
                                 </div>
                             </div>
                         </div>
@@ -724,10 +746,12 @@ const MegaBook = () => {
                             <div className="flex justify-between items-end mt-3">
                                 <span className="text-white font-Oswald text-[18px]">Frontend</span>
                                 <div className="flex justify-between">
-                                    <Link href='/proyectos/roverphotoapp'>
-                                        <button className="text-azulbrillante font-Inter font-medium text-[20px]">Ver proyecto</button>
+                                    <Link href='/proyectos/roverphotoapp' className="group inline-flex cursor-pointer items-center gap-1 text-azulbrillante transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante">
+                                        <span className="font-Inter font-medium text-[20px]">Ver proyecto</span>
+                                        <svg className="h-[20px] w-[20px] shrink-0" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                                            <path fillRule="evenodd" clipRule="evenodd" d="M5.24985 0.75H16.4998C16.6988 0.75 16.8895 0.829018 17.0302 0.96967C17.1708 1.11032 17.2498 1.30109 17.2498 1.5V12.75C17.2498 12.9489 17.1708 13.1397 17.0302 13.2803C16.8895 13.421 16.6988 13.5 16.4998 13.5C16.3009 13.5 16.1102 13.421 15.9695 13.2803C15.8289 13.1397 15.7498 12.9489 15.7498 12.75V3.31L2.02985 17.03C1.88767 17.1625 1.69963 17.2346 1.50532 17.2312C1.31102 17.2277 1.12564 17.149 0.988225 17.0116C0.850812 16.8742 0.7721 16.6888 0.768672 16.4945C0.765243 16.3002 0.837366 16.1122 0.969847 15.97L14.6898 2.25H5.24985C5.05093 2.25 4.86017 2.17098 4.71952 2.03033C4.57886 1.88968 4.49985 1.69891 4.49985 1.5C4.49985 1.30109 4.57886 1.11032 4.71952 0.96967C4.86017 0.829018 5.05093 0.75 5.24985 0.75Z" fill="currentColor" />
+                                        </svg>
                                     </Link>
-                                    <img className="pl-1" src="/asset/img/vectorflecha.svg" alt="" width="20" height="20" />
                                 </div>
                             </div>
                         </div>

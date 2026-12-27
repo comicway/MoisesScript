@@ -39,6 +39,68 @@
       <priority>0.7</priority>
    </url>
 
+   <!-- Sistema de Diseño (SIX-Script) -->
+   <url>
+      <loc>https://www.moises-script.cl/designsystem</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/circulo-oro</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/tono-y-voz</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/tokens</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/colores</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/tipografia</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/espaciado</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/imagenes</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/componentes</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.moises-script.cl/designsystem/accesibilidad</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.5</priority>
+   </url>
+
    <!-- Proyectos Dinámicos -->
    <url>
       <loc>https://www.moises-script.cl/proyectos/comicapp</loc>

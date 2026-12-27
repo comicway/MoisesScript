@@ -50,7 +50,7 @@ export default function IntroContent() {
                     compartan el mismo lenguaje.
                 </p>
 
-                <h2 className="mt-12 font-Oswald text-[36px] font-medium leading-[1.2] text-letrablanca">
+                <h2 id="estructura-del-sistema" className="scroll-mt-[72px] min-[1200px]:scroll-mt-0 mt-12 font-Oswald text-[36px] font-medium leading-[1.2] text-letrablanca">
                     Estructura del sistema
                 </h2>
 

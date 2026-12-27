@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Sección "Componentes" del sistema SIX-Script.
-// Contenido extraído del frame 4107 de FigCraft (página "Componentes").
+// Contenido extraído del frame 4107 de Figma (página "Componentes").
 
 // Secciones con ancla dentro de la página. El id coincide con el id de cada
 // <section>, de modo que el submenú (sidebar y móvil) funciona como índice.
@@ -13,7 +13,7 @@ const SECCIONES = [
     { etiqueta: "Organismos", id: "organismo" },
 ];
 
-// Textos de la sección (reemplazan las "x" del frame de FigCraft).
+// Textos de la sección (reemplazan las "x" del frame de Figma).
 const SUBTITULO_HERO = "Átomos, moléculas y organismos";
 
 const INTRO_HERO =
@@ -847,7 +847,7 @@ export default function Componentes() {
                     {/* ----------------------------- Moléculas ---------------------------- */}
                     <section
                         id="molecula"
-                        className="mt-16 scroll-mt-[72px] min-[1200px]:mt-[259px] min-[1200px]:scroll-mt-0"
+                        className="mt-16 scroll-mt-[72px] min-[1200px]:mt-[96px] min-[1200px]:scroll-mt-0"
                     >
                         <h2 className="max-w-[1005px] font-Oswald text-[clamp(30px,3vw,36px)] font-medium leading-[1.2] text-letrablanca">
                             Moléculas
