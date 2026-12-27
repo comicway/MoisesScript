@@ -5,10 +5,6 @@ export const metadata = {
     title: "Imágenes | SIX-Script Design System",
     description:
         "Las imágenes del sistema Moises Script: usos en blogs y proyectos, filtros personalizados y usos no permitidos.",
-    robots: {
-        index: false,
-        follow: true,
-    },
 };
 
 export default function ImagenesPage() {

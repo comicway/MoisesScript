@@ -1,8 +1,26 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+const ENLACES = [
+    { href: '/', etiqueta: 'home y cv' },
+    { href: '/proyectos', etiqueta: 'proyectos' },
+    { href: '/blog', etiqueta: 'blog' },
+    { href: '/designsystem', etiqueta: 'design system' },
+    { href: '/contacto', etiqueta: 'contacto' },
+];
 
 const Menu = ({ toggle }) => {
+
+    const pathname = usePathname() || '/';
+
+    // Marca la ruta activa exacta (/) o cualquier subruta de la sección.
+    const esRutaActiva = (href) => (
+        href === '/'
+            ? pathname === '/'
+            : pathname === href || pathname.startsWith(`${href}/`)
+    );
 
     return (
         <>
@@ -13,7 +31,7 @@ const Menu = ({ toggle }) => {
                             <Link href='/'>
                                 <img src="/asset/img/logomoisesscript_blanco.svg" alt="logo moises.script" width="200" height="40" />
                             </Link>
-                            <button onClick={toggle} className='ml-auto'>
+                            <button type="button" onClick={toggle} aria-label="Cerrar menú" className='ml-auto cursor-pointer'>
                                 <img src="/asset/img/cerrarmenu.svg" alt="lineas menu" className='m-auto' width="30" height="30" />
                             </button>
                         </div>
@@ -22,10 +40,32 @@ const Menu = ({ toggle }) => {
                         <div className='flex items-start'>
                             <nav className='w-full'>
                                 <ul className='text-white text-[58px] sm:text-[94px] font-Oswald uppercase'>
-                                    <li className='mb-[3px] font-bold'><Link onClick={toggle} href="/">home y cv</Link></li>
-                                    <li className='mb-[3px] font-light'><Link onClick={toggle} href="/proyectos">proyectos</Link></li>
-                                    <li className='mb-[3px] font-light'><Link onClick={toggle} href="/blog">blog</Link></li>
-                                    <li className='font-light'><Link onClick={toggle} href="/contacto">contacto</Link></li>
+                                    {ENLACES.map(({ href, etiqueta }, index) => {
+                                        const activo = esRutaActiva(href);
+                                        return (
+                                            <li
+                                                key={href}
+                                                className={`${index < ENLACES.length - 1 ? 'mb-[3px]' : ''} group font-light`}
+                                            >
+                                                <Link onClick={toggle} href={href} className="inline-grid">
+                                                    {/* Copia oculta en negrita para reservar el ancho del hover sin mover el layout */}
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className="invisible col-start-1 row-start-1 whitespace-nowrap font-bold"
+                                                    >
+                                                        {etiqueta}
+                                                    </span>
+                                                    <span
+                                                        className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-200 ${
+                                                            activo ? 'font-bold' : 'font-light group-hover:font-bold'
+                                                        }`}
+                                                    >
+                                                        {etiqueta}
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        );
+                                    })}
                                 </ul>
                             </nav>
                         </div>

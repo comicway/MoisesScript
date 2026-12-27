@@ -250,12 +250,20 @@ const SlidePage = () => {
             <div className="container mx-auto px-2 relative z-10 pt-28">
                 <h2 className="font-bold font-Oswald uppercase text-naranjo text-[70px] sm:text-h1pagina leading-none">Necesitas ayuda con:</h2>
                 <h1 className="font-Oswald text-azulbrillante text-[69px] border-b border-azulbrillante mb-6 w-[360px] sm:w-[580px] sm:text-h1pagina">{currentText}</h1>
-                <span className="flex justify-center font-Oswald text-3xl text-letrablanca">ver cv</span>
-                <div className="mx-auto w-55 mt-2">
-                    <a href="#cv">
-                        <img src="/asset/img/flechaabajo.svg" alt="flecha abajo" width="40" height="40" className="mx-auto" />
-                    </a>
-                </div>
+                <a
+                    href="#cv"
+                    className="group mx-auto flex w-fit cursor-pointer flex-col items-center text-letrablanca transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulbrillante"
+                >
+                    <span className="font-Oswald text-3xl">ver cv</span>
+                    <svg
+                        viewBox="0 0 55 28"
+                        className="mt-2 h-[20px] w-[40px]"
+                        fill="none"
+                        aria-hidden="true"
+                    >
+                        <path d="M1 0.5L27.5 27L54 0.5" stroke="currentColor" />
+                    </svg>
+                </a>
             </div>
         </div>
     )

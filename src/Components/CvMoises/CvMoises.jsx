@@ -74,10 +74,10 @@ const CvMoises = () => {
                     <div className="px-5 md:col-span-3">
                         <h2 className="font-medium font-Oswald uppercase text-naranjo text-7xl">MIRA MI CV</h2>
                         <div className="flex justify-between border-b-4 border-azulbrillante pb-4">
-                            <button onClick={toggleLaboral}>
+                            <button type="button" onClick={toggleLaboral} className="cursor-pointer">
                                 <span className={`font-bold font-Oswald text-[27px] ${visibleSection === 'laboral' ? 'text-white' : 'text-white/50'}`}>Experiencia Laboral</span>
                             </button>
-                            <button onClick={toggleEstudios}>
+                            <button type="button" onClick={toggleEstudios} className="cursor-pointer">
                                 <span className={`font-bold font-Oswald text-[27px] ${visibleSection === 'estudios' ? 'text-white' : 'text-white/50'}`}>Estudios</span>
                             </button>
                         </div>

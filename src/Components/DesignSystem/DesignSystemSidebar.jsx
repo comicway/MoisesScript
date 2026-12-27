@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useBusqueda } from "./BusquedaContexto";
 
 // Categorías de la página "Tokens". El id coincide con el id de cada sección
 // en /designsystem/tokens, de modo que el menú sirve como índice con anclas.
@@ -27,7 +28,6 @@ const SECCIONES_COMPONENTES = [
 // secciones en /designsystem/accesibilidad.
 const SECCIONES_ACCESIBILIDAD = [
     { etiqueta: "Lectura", id: "lectura" },
-    { etiqueta: "Mensajes", id: "mensajes" },
 ];
 
 // Páginas que usan anclas internas y el índice de sus secciones.
@@ -73,7 +73,6 @@ const navegacion = [
         ancla: "organismo",
         seccion: "componentes",
     },
-    { tipo: "grupo", etiqueta: "LAYOUT" },
     { tipo: "grupo", etiqueta: "ACCESIBILIDAD", ruta: "/designsystem/accesibilidad" },
     {
         tipo: "item",
@@ -82,14 +81,6 @@ const navegacion = [
         ancla: "lectura",
         seccion: "accesibilidad",
     },
-    {
-        tipo: "item",
-        etiqueta: "Mensajes",
-        ruta: "/designsystem/accesibilidad#mensajes",
-        ancla: "mensajes",
-        seccion: "accesibilidad",
-    },
-    { tipo: "grupo", etiqueta: "STORYBOOK" },
 ];
 
 // Relación entre la ruta actual y el grupo / elemento que debe resaltarse.
@@ -137,11 +128,30 @@ const obtenerEstadoRuta = (ruta) => {
     return {};
 };
 
-function Buscador() {
-    const [consulta, setConsulta] = useState("");
+function Buscador({ onBuscar }) {
+    const {
+        consulta,
+        setConsulta,
+        terminoActivo,
+        ejecutarBusqueda,
+        limpiarBusqueda,
+    } = useBusqueda();
+
+    // Enter procesa la búsqueda y, en móvil, cierra el panel del índice.
+    const alEnviar = (evento) => {
+        evento.preventDefault();
+        ejecutarBusqueda();
+        onBuscar?.();
+    };
+
+    const hayTexto = consulta.length > 0 || terminoActivo.length > 0;
 
     return (
-        <div className="flex h-[47px] w-full items-center gap-[10px] rounded-[2px] border-[1.5px] border-[#456173] bg-[#1E293B] pl-[17px] pr-[8px] focus-within:border-azulbrillante">
+        <form
+            role="search"
+            onSubmit={alEnviar}
+            className="flex h-[47px] w-full items-center gap-[10px] rounded-[2px] border-[1.5px] border-[#456173] bg-[#1E293B] pl-[17px] pr-[8px] transition-colors duration-200 focus-within:border-azulbrillante"
+        >
             <svg
                 viewBox="0 0 12 12"
                 className="h-3 w-3 shrink-0"
@@ -158,20 +168,29 @@ function Buscador() {
                 onChange={(evento) => setConsulta(evento.target.value)}
                 placeholder="Buscar"
                 aria-label="Buscar en el sistema de diseño"
+                autoComplete="off"
+                enterKeyHint="search"
                 className="min-w-0 flex-1 bg-transparent font-Inter text-[15px] font-normal leading-[1.2] text-azulbrillante outline-none placeholder:text-azulbrillante/50"
             />
 
-            <button
-                type="button"
-                onClick={() => setConsulta("")}
-                aria-label="Limpiar búsqueda"
-                className="flex h-[11px] w-[11px] shrink-0 cursor-pointer items-center justify-center"
-            >
-                <svg viewBox="0 0 11 11" className="h-[11px] w-[11px]" fill="none" aria-hidden="true">
-                    <path d="M1 1L10 10M10 1L1 10" stroke="#88E8F2" strokeWidth="1.2" strokeLinecap="round" />
-                </svg>
-            </button>
-        </div>
+            {hayTexto ? (
+                <button
+                    type="button"
+                    onClick={limpiarBusqueda}
+                    aria-label="Limpiar búsqueda"
+                    className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-azulbrillante transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulbrillante"
+                >
+                    <svg viewBox="0 0 11 11" className="h-[11px] w-[11px]" fill="none" aria-hidden="true">
+                        <path
+                            d="M1 1L10 10M10 1L1 10"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                        />
+                    </svg>
+                </button>
+            ) : null}
+        </form>
     );
 }
 
@@ -198,17 +217,327 @@ function EtiquetaItem({ texto, activo }) {
     );
 }
 
+// Contenido del índice (buscador + navegación). Se reutiliza en la barra
+// lateral de escritorio y en el panel deslizante de móvil.
+function ContenidoSidebar({
+    rutaActual,
+    estadoRuta,
+    esRutaTokens,
+    seccionActiva,
+    manejarAncla,
+    onNavegar,
+    botonCerrarRef,
+}) {
+    const { buscando, limpiarBusqueda, irAResultado } = useBusqueda();
+
+    // En móvil, el panel se cierra antes de desplazar la vista a la sección.
+    const manejarClicAncla = (evento, id, rutaDestino) => {
+        if (!onNavegar) {
+            manejarAncla(evento, id, rutaDestino);
+            return;
+        }
+
+        if (rutaActual === rutaDestino) {
+            evento.preventDefault();
+            onNavegar();
+            window.requestAnimationFrame(() => manejarAncla(evento, id, rutaDestino));
+        } else {
+            onNavegar();
+        }
+    };
+
+    // Mientras hay resultados de búsqueda visibles, un enlace del índice:
+    // - en la misma página: cierra los resultados y desplaza a la sección;
+    // - en otra página: limpia la búsqueda y deja navegar normalmente.
+    const irANavegacion = (evento, href, accionNormal) => {
+        // Con teclas modificadoras se deja el comportamiento nativo del enlace.
+        if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) {
+            return;
+        }
+
+        if (!buscando) {
+            accionNormal?.(evento);
+            return;
+        }
+
+        const [rutaBase] = href.split("#");
+
+        if (rutaBase === rutaActual) {
+            evento.preventDefault();
+            irAResultado(href);
+            onNavegar?.();
+            return;
+        }
+
+        limpiarBusqueda();
+        onNavegar?.();
+    };
+
+    return (
+        <>
+            {/* En móvil: fila propia con flecha para volver al contenido */}
+            {onNavegar ? (
+                <div className="flex h-[56px] shrink-0 items-center justify-between gap-3 border-b border-azulbrillante px-6">
+                    <span className="font-Inter text-[15px] font-bold leading-[1.2] text-azulbrillante">
+                        Índice
+                    </span>
+                    <button
+                        ref={botonCerrarRef}
+                        type="button"
+                        onClick={onNavegar}
+                        aria-label="Cerrar menú del sistema de diseño"
+                        className="flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-azulbrillante text-azulbrillante transition-colors duration-200 ease-in-out hover:border-naranjo-hover hover:text-naranjo-hover active:border-naranjo active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulbrillante"
+                    >
+                        <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
+                            <path
+                                d="M9.5 2.5L4 8L9.5 13.5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            ) : null}
+
+            {/* Buscador: bloque de 81px con línea inferior */}
+            <div className="flex h-[81px] shrink-0 items-center border-b border-azulbrillante px-6 py-[17px]">
+                <Buscador onBuscar={onNavegar} />
+            </div>
+
+            <nav aria-label="Navegación del sistema de diseño" className="px-[25px] pb-10 pr-[23px] pt-[21px]">
+                <ul className="flex flex-col gap-[6px]">
+                    {navegacion.map((fila) => {
+                        if (fila.tipo === "grupo") {
+                            const grupoActivo = estadoRuta.grupo === fila.etiqueta;
+
+                            const contenidoGrupo = (
+                                <>
+                                    {grupoActivo && (
+                                        <span className="absolute left-[8px] top-1/2 block h-[15px] w-[5px] -translate-y-1/2 bg-azulbrillante" />
+                                    )}
+                                    <span
+                                        className={`font-Inter text-[15px] font-bold leading-[1.2] text-azulbrillante ${
+                                            grupoActivo ? "pl-[24px]" : "pl-[8px]"
+                                        }`}
+                                    >
+                                        {fila.etiqueta}
+                                    </span>
+                                </>
+                            );
+
+                            const clasesGrupo = `relative flex h-[28px] items-center rounded-[6px] pr-[7px] ${
+                                grupoActivo ? "bg-fondobtnmenu" : ""
+                            }`;
+
+                            return (
+                                <li key={fila.etiqueta} aria-current={grupoActivo ? "page" : undefined}>
+                                    {fila.ruta ? (
+                                        <Link
+                                            href={fila.ruta}
+                                            onClick={(evento) =>
+                                                irANavegacion(evento, fila.ruta, onNavegar)
+                                            }
+                                            className={`${clasesGrupo} cursor-pointer`}
+                                        >
+                                            {contenidoGrupo}
+                                        </Link>
+                                    ) : (
+                                        <div className={clasesGrupo}>{contenidoGrupo}</div>
+                                    )}
+                                </li>
+                            );
+                        }
+
+                        const itemActivo =
+                            estadoRuta.item === fila.etiqueta ||
+                            (Boolean(fila.seccion) && seccionActiva === fila.ancla);
+
+                        const contenidoItem = (
+                            <EtiquetaItem texto={fila.etiqueta} activo={itemActivo} />
+                        );
+
+                        const clasesItem =
+                            "group flex h-[24px] cursor-pointer items-center px-[25px]";
+
+                        return (
+                            <li key={fila.etiqueta} aria-current={itemActivo ? "page" : undefined}>
+                                {fila.ruta ? (
+                                    <Link
+                                        href={fila.ruta}
+                                        className={clasesItem}
+                                        onClick={(evento) =>
+                                            irANavegacion(
+                                                evento,
+                                                fila.ruta,
+                                                fila.ancla
+                                                    ? (eventoAncla) =>
+                                                          manejarClicAncla(
+                                                              eventoAncla,
+                                                              fila.ancla,
+                                                              fila.ruta.split("#")[0]
+                                                          )
+                                                    : onNavegar
+                                            )
+                                        }
+                                    >
+                                        {contenidoItem}
+                                    </Link>
+                                ) : (
+                                    <div className={clasesItem}>{contenidoItem}</div>
+                                )}
+
+                                {fila.subitems ? (
+                                    <ul className="mt-[6px] flex flex-col gap-[4px] pb-[6px]">
+                                        {fila.subitems.map((subitem) => {
+                                            const subitemActivo =
+                                                esRutaTokens && seccionActiva === subitem.id;
+
+                                            return (
+                                                <li
+                                                    key={subitem.id}
+                                                    aria-current={subitemActivo ? "location" : undefined}
+                                                >
+                                                    <Link
+                                                        href={`${fila.ruta}#${subitem.id}`}
+                                                        onClick={(evento) =>
+                                                            irANavegacion(
+                                                                evento,
+                                                                `${fila.ruta}#${subitem.id}`,
+                                                                (eventoAncla) =>
+                                                                    manejarClicAncla(
+                                                                        eventoAncla,
+                                                                        subitem.id,
+                                                                        fila.ruta
+                                                                    )
+                                                            )
+                                                        }
+                                                        className="group relative flex h-[22px] cursor-pointer items-center pl-[41px] pr-[7px]"
+                                                    >
+                                                        {/* Punto indicador de la sección visible */}
+                                                        <span
+                                                            aria-hidden="true"
+                                                            className={`absolute left-[29px] top-1/2 block h-[5px] w-[5px] -translate-y-1/2 rounded-full bg-azulbrillante transition-opacity duration-200 ${
+                                                                subitemActivo
+                                                                    ? "opacity-100"
+                                                                    : "opacity-0 group-hover:opacity-60"
+                                                            }`}
+                                                        />
+                                                        <span className="inline-grid font-Inter text-[13px] leading-[1.2] text-azulbrillante">
+                                                            <span
+                                                                aria-hidden="true"
+                                                                className="invisible col-start-1 row-start-1 whitespace-nowrap font-bold"
+                                                            >
+                                                                {subitem.etiqueta}
+                                                            </span>
+                                                            <span
+                                                                className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-200 ${
+                                                                    subitemActivo
+                                                                        ? "font-bold"
+                                                                        : "font-light group-hover:font-bold"
+                                                                }`}
+                                                            >
+                                                                {subitem.etiqueta}
+                                                            </span>
+                                                        </span>
+                                                    </Link>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                ) : null}
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
+        </>
+    );
+}
+
 export default function DesignSystemSidebar() {
     const pathname = usePathname() || "/";
     const rutaActual = pathname.replace(/\/+$/, "") || "/";
     const estadoRuta = obtenerEstadoRuta(rutaActual);
-    const seccionesAncla = SECCIONES_POR_RUTA[rutaActual] || null;
-    const esRutaConAnclas = Boolean(seccionesAncla);
     const esRutaTokens = rutaActual === "/designsystem/tokens";
 
     // Id de la sección que se está viendo en la página actual (si tiene anclas),
     // para resaltar su ancla en el menú.
     const [seccionActiva, setSeccionActiva] = useState(null);
+
+    // Panel del índice en móvil: abierto/cerrado y referencias para el foco.
+    const [menuAbierto, setMenuAbierto] = useState(false);
+    const botonAbrirRef = useRef(null);
+    const botonCerrarRef = useRef(null);
+    const panelMovilRef = useRef(null);
+
+    const cerrarMenu = () => {
+        setMenuAbierto(false);
+        // Devuelve el foco al botón que abrió el panel sin mover la página.
+        botonAbrirRef.current?.focus({ preventScroll: true });
+    };
+
+    // Si cambia la ruta (por ejemplo al elegir una página del índice),
+    // el panel móvil se cierra.
+    useEffect(() => {
+        setMenuAbierto(false);
+    }, [rutaActual]);
+
+    // Con el panel abierto: bloquea el desplazamiento del fondo, enfoca el
+    // botón de cierre, permite cerrar con Escape y mantiene el foco dentro
+    // del panel al tabular.
+    useEffect(() => {
+        if (!menuAbierto) return undefined;
+
+        const overflowAnterior = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const frameFoco = window.requestAnimationFrame(() => {
+            botonCerrarRef.current?.focus();
+        });
+
+        const alPulsarTecla = (evento) => {
+            if (evento.key === "Escape") {
+                evento.preventDefault();
+                setMenuAbierto(false);
+                botonAbrirRef.current?.focus({ preventScroll: true });
+                return;
+            }
+
+            if (evento.key !== "Tab") return;
+
+            const panel = panelMovilRef.current;
+            if (!panel) return;
+
+            const enfocables = Array.from(
+                panel.querySelectorAll(
+                    'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )
+            ).filter((elemento) => elemento.offsetParent !== null);
+
+            if (enfocables.length === 0) return;
+
+            const primero = enfocables[0];
+            const ultimo = enfocables[enfocables.length - 1];
+
+            if (evento.shiftKey && document.activeElement === primero) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (!evento.shiftKey && document.activeElement === ultimo) {
+                evento.preventDefault();
+                primero.focus();
+            }
+        };
+
+        document.addEventListener("keydown", alPulsarTecla);
+
+        return () => {
+            document.body.style.overflow = overflowAnterior;
+            document.removeEventListener("keydown", alPulsarTecla);
+            if (frameFoco !== null) window.cancelAnimationFrame(frameFoco);
+        };
+    }, [menuAbierto]);
 
     // Detecta la sección visible mientras se desplaza la página actual.
     useEffect(() => {
@@ -271,19 +600,14 @@ export default function DesignSystemSidebar() {
         };
     }, [rutaActual]);
 
-    // Desplazamiento suave al ancla. Si no estamos en la página que contiene el
-    // ancla, se deja que el Link navegue normalmente a la ruta con #id.
-    const manejarAncla = (evento, id) => {
-        if (!esRutaConAnclas) return;
-
-        evento.preventDefault();
-
+    // Desplaza la vista hasta el ancla de la página actual.
+    // Las secciones más altas que la pantalla se alinean arriba (respetando
+    // el scroll-mt de la sección) para que su encabezado quede visible;
+    // las más cortas se centran verticalmente en la vista.
+    const desplazarAlAncla = (id, comportamiento = "smooth") => {
         const destino = document.getElementById(id);
-        if (!destino) return;
+        if (!destino) return false;
 
-        // Las secciones más altas que la pantalla se alinean arriba (respetando
-        // el scroll-mt de la sección) para que su encabezado quede visible;
-        // las más cortas se centran verticalmente en la vista.
         const rect = destino.getBoundingClientRect();
         const altoViewport = window.innerHeight;
         const margenSuperior =
@@ -293,143 +617,122 @@ export default function DesignSystemSidebar() {
             ? window.scrollY + rect.top - Math.max(margenSuperior, (altoViewport - rect.height) / 2)
             : window.scrollY + rect.top - margenSuperior;
 
-        window.scrollTo({ top: Math.max(0, posicionDestino), behavior: "smooth" });
+        window.scrollTo({ top: Math.max(0, posicionDestino), behavior: comportamiento });
+        return true;
+    };
+
+    // Anclas del menú: si el enlace pertenece a otra página distinta de la
+    // actual, se deja que el Link navegue hasta la ruta con #id (el efecto de
+    // abajo se encarga de llegar a la sección); si ya estamos en esa página,
+    // se hace el desplazamiento suave sin recargar.
+    const manejarAncla = (evento, id, rutaDestino) => {
+        if (rutaActual !== rutaDestino) return;
+
+        evento.preventDefault();
+
+        if (!desplazarAlAncla(id)) return;
+
         setSeccionActiva(id);
 
         // Sincroniza la URL con el ancla sin recargar ni añadir historial.
         window.history.replaceState(null, "", `${rutaActual}#${id}`);
     };
 
+    // Al llegar a una página con #ancla en la URL (por ejemplo desde otra
+    // sección del sistema de diseño), lleva la vista a la sección indicada
+    // cuando el contenido ya está montado.
+    useEffect(() => {
+        const hash = decodeURIComponent(window.location.hash.replace("#", ""));
+        if (!hash) return undefined;
+
+        const secciones = SECCIONES_POR_RUTA[rutaActual];
+        if (!secciones || !secciones.some((seccion) => seccion.id === hash)) return undefined;
+
+        setSeccionActiva(hash);
+
+        let frameA = window.requestAnimationFrame(() => {
+            desplazarAlAncla(hash, "auto");
+            // Segundo intento tras el scroll nativo que hace el navegador.
+            frameA = window.requestAnimationFrame(() => {
+                desplazarAlAncla(hash, "auto");
+            });
+        });
+
+        return () => {
+            if (frameA !== null) window.cancelAnimationFrame(frameA);
+        };
+    }, [rutaActual]);
+
     return (
-        <aside
-            id="ds-sidebar"
-            className="hidden w-[289px] max-w-full shrink-0 flex-col border-r border-azulbrillante bg-fondoweb lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto"
-        >
-            {/* Buscador: bloque de 81px con línea inferior */}
-            <div className="flex h-[81px] items-center border-b border-azulbrillante px-6 py-[17px]">
-                <Buscador />
+        <>
+            {/* Barra móvil con el acceso al índice (oculta en escritorio) */}
+            <div className="sticky top-0 z-30 flex h-[56px] items-center justify-between border-b border-azulbrillante bg-fondoweb px-6 lg:hidden">
+                <span className="font-Inter text-[15px] font-bold leading-[1.2] text-azulbrillante">
+                    Sistema de diseño
+                </span>
+                <button
+                    ref={botonAbrirRef}
+                    type="button"
+                    onClick={() => setMenuAbierto(true)}
+                    aria-expanded={menuAbierto}
+                    aria-controls="ds-menu-movil"
+                    aria-label="Abrir índice del sistema de diseño"
+                    className="flex cursor-pointer items-center rounded-[6px] px-2 py-1.5 font-Inter text-[15px] font-bold leading-[1.2] text-azulbrillante transition-colors duration-200 ease-in-out hover:text-naranjo-hover active:text-naranjo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulbrillante"
+                >
+                    Índice
+                </button>
             </div>
 
-            <nav aria-label="Navegación del sistema de diseño" className="px-[25px] pb-10 pr-[23px] pt-[21px]">
-                <ul className="flex flex-col gap-[6px]">
-                    {navegacion.map((fila) => {
-                        if (fila.tipo === "grupo") {
-                            const grupoActivo = estadoRuta.grupo === fila.etiqueta;
+            {/* Panel deslizante del índice en móvil */}
+            <div
+                className={`fixed inset-0 z-50 lg:hidden ${
+                    menuAbierto ? "" : "pointer-events-none"
+                }`}
+                aria-hidden={!menuAbierto}
+                inert={!menuAbierto}
+            >
+                <div
+                    aria-hidden="true"
+                    onClick={cerrarMenu}
+                    className={`absolute inset-0 bg-fondoweb/80 transition-opacity duration-300 ${
+                        menuAbierto ? "opacity-100" : "opacity-0"
+                    }`}
+                />
+                <aside
+                    id="ds-menu-movil"
+                    ref={panelMovilRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Navegación del sistema de diseño"
+                    className={`absolute inset-y-0 left-0 flex w-[340px] max-w-[92vw] flex-col overflow-y-auto border-r border-azulbrillante bg-fondoweb shadow-[12px_0_40px_rgba(7,18,38,0.55)] transition-transform duration-300 ease-in-out ${
+                        menuAbierto ? "translate-x-0" : "-translate-x-full"
+                    }`}
+                >
+                    <ContenidoSidebar
+                        rutaActual={rutaActual}
+                        estadoRuta={estadoRuta}
+                        esRutaTokens={esRutaTokens}
+                        seccionActiva={seccionActiva}
+                        manejarAncla={manejarAncla}
+                        onNavegar={cerrarMenu}
+                        botonCerrarRef={botonCerrarRef}
+                    />
+                </aside>
+            </div>
 
-                            const contenidoGrupo = (
-                                <>
-                                    {grupoActivo && (
-                                        <span className="absolute left-[8px] top-1/2 block h-[15px] w-[5px] -translate-y-1/2 bg-azulbrillante" />
-                                    )}
-                                    <span
-                                        className={`font-Inter text-[15px] font-bold leading-[1.2] text-azulbrillante ${
-                                            grupoActivo ? "pl-[24px]" : "pl-[8px]"
-                                        }`}
-                                    >
-                                        {fila.etiqueta}
-                                    </span>
-                                </>
-                            );
-
-                            const clasesGrupo = `relative flex h-[28px] items-center rounded-[6px] pr-[7px] ${
-                                grupoActivo ? "bg-fondobtnmenu" : ""
-                            }`;
-
-                            return (
-                                <li key={fila.etiqueta} aria-current={grupoActivo ? "page" : undefined}>
-                                    {fila.ruta ? (
-                                        <Link href={fila.ruta} className={`${clasesGrupo} cursor-pointer`}>
-                                            {contenidoGrupo}
-                                        </Link>
-                                    ) : (
-                                        <div className={clasesGrupo}>{contenidoGrupo}</div>
-                                    )}
-                                </li>
-                            );
-                        }
-
-                        const itemActivo =
-                            estadoRuta.item === fila.etiqueta ||
-                            (Boolean(fila.seccion) && seccionActiva === fila.ancla);
-
-                        const contenidoItem = (
-                            <EtiquetaItem texto={fila.etiqueta} activo={itemActivo} />
-                        );
-
-                        const clasesItem =
-                            "group flex h-[24px] cursor-pointer items-center px-[25px]";
-
-                        return (
-                            <li key={fila.etiqueta} aria-current={itemActivo ? "page" : undefined}>
-                                {fila.ruta ? (
-                                    <Link
-                                        href={fila.ruta}
-                                        className={clasesItem}
-                                        onClick={
-                                            fila.ancla
-                                                ? (evento) => manejarAncla(evento, fila.ancla)
-                                                : undefined
-                                        }
-                                    >
-                                        {contenidoItem}
-                                    </Link>
-                                ) : (
-                                    <div className={clasesItem}>{contenidoItem}</div>
-                                )}
-
-                                {fila.subitems ? (
-                                    <ul className="mt-[6px] flex flex-col gap-[4px] pb-[6px]">
-                                        {fila.subitems.map((subitem) => {
-                                            const subitemActivo =
-                                                esRutaTokens && seccionActiva === subitem.id;
-
-                                            return (
-                                                <li
-                                                    key={subitem.id}
-                                                    aria-current={subitemActivo ? "location" : undefined}
-                                                >
-                                                    <Link
-                                                        href={`${fila.ruta}#${subitem.id}`}
-                                                        onClick={(evento) => manejarAncla(evento, subitem.id)}
-                                                        className="group relative flex h-[22px] cursor-pointer items-center pl-[41px] pr-[7px]"
-                                                    >
-                                                        {/* Punto indicador de la sección visible */}
-                                                        <span
-                                                            aria-hidden="true"
-                                                            className={`absolute left-[29px] top-1/2 block h-[5px] w-[5px] -translate-y-1/2 rounded-full bg-azulbrillante transition-opacity duration-200 ${
-                                                                subitemActivo
-                                                                    ? "opacity-100"
-                                                                    : "opacity-0 group-hover:opacity-60"
-                                                            }`}
-                                                        />
-                                                        <span className="inline-grid font-Inter text-[13px] leading-[1.2] text-azulbrillante">
-                                                            <span
-                                                                aria-hidden="true"
-                                                                className="invisible col-start-1 row-start-1 whitespace-nowrap font-bold"
-                                                            >
-                                                                {subitem.etiqueta}
-                                                            </span>
-                                                            <span
-                                                                className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-200 ${
-                                                                    subitemActivo
-                                                                        ? "font-bold"
-                                                                        : "font-light group-hover:font-bold"
-                                                                }`}
-                                                            >
-                                                                {subitem.etiqueta}
-                                                            </span>
-                                                        </span>
-                                                    </Link>
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                ) : null}
-                            </li>
-                        );
-                    })}
-                </ul>
-            </nav>
-        </aside>
+            {/* Versión de escritorio */}
+            <aside
+                id="ds-sidebar"
+                className="hidden w-[289px] max-w-full shrink-0 flex-col bg-fondoweb lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto"
+            >
+                <ContenidoSidebar
+                    rutaActual={rutaActual}
+                    estadoRuta={estadoRuta}
+                    esRutaTokens={esRutaTokens}
+                    seccionActiva={seccionActiva}
+                    manejarAncla={manejarAncla}
+                />
+            </aside>
+        </>
     );
 }

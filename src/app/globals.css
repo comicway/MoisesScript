@@ -6,6 +6,7 @@
   --color-fondobtnmenu: #456173;
   --color-colorborder: #2D4B73;
   --color-naranjo: #F29422;
+  --color-naranjo-hover: #D96E11;
   --color-azulbrillante: #88E8F2;
   --color-custom-gray: #313131;
   --color-linkoff: #808080;
@@ -38,6 +39,24 @@ html {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+}
+
+/* Aparición suave de la vista de resultados de búsqueda del Design System */
+@keyframes ds-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-\[ds-aparecer_0\.3s_ease-out_both\] {
+        animation: none;
     }
 }
 

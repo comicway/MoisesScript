@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Sección "Accesibilidad" del sistema SIX-Script.
-// Estructura extraída del nodo de FigCraft 4688 (página "Accesibilidad", frame 4689).
+// Estructura extraída del nodo de Figma 4688 (página "Accesibilidad", frame 4689).
 // Los textos reemplazan las "X" del diseño siguiendo el Tono y Voz del sistema.
 
 const SECCIONES = [
@@ -22,7 +22,7 @@ const DESCRIPCION_LECTURA =
 const DESCRIPCION_MENSAJES =
     "Los mensajes del sistema orientan a la persona en cada paso. Los escribimos en lenguaje claro, con una sola idea por mensaje, sin depender solo del color y siempre junto a la acción que los origina. Así cualquiera sabe qué ocurrió y cómo continuar.";
 
-// Icono de validación (✓) extraído del vector 4762 de FigCraft.
+// Icono de validación (✓) extraído del vector 4762 de Figma.
 function IconoCheck({ className = "h-[64px] w-[64px]" }) {
     return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
@@ -55,7 +55,7 @@ function IconoCheck({ className = "h-[64px] w-[64px]" }) {
     );
 }
 
-// Icono de advertencia (✖) extraído del vector 4754 de FigCraft.
+// Icono de advertencia (✖) extraído del vector 4754 de Figma.
 function IconoX({ className = "h-[64px] w-[64px]" }) {
     return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
